@@ -6,13 +6,8 @@ alias l='eza -lag --color=always --group-directories-first --icons=always'
 alias le="explorer.exe ."
 alias ls='eza -g --icons=always'
 alias la='eza -a --color=always --group-directories-first --icons=always'
-alias lt="$EDITOR +Explore"
 alias tree='eza --long -T --group-directories-first --icons=always -L'
 alias treg='eza --long -T --group-directories-first --icons=always --git-ignore --all -L '
-alias ZQ=exit
-trec() {
-    eza -T --group-directories-first -F -L $1 | clip.exe
-}
 
 # Easier Calls
 winc() { cp -r $@ /mnt/d/LinShare/. }
@@ -20,7 +15,6 @@ winm() { mv $@ /mnt/d/LinShare/. }
 winf() { cat $@ | clip.exe }
 alias cat='bat -p -n'
 alias cp='cp -r'
-alias co=copilot
 alias htop=btop
 alias pse=powershell.exe
 alias usbipd='powershell.exe usbipd'
@@ -31,8 +25,6 @@ alias usbipd='powershell.exe usbipd'
 # NRF utils
 nrfconnect() { /opt/nrf-destop/nrfconnect --no-sandbox >/dev/null 2>&1 & disown %+; }
 alias killnrfconnect='pkill -9 -f "/opt/nrf-desktop/nrfconnect" >/dev/null 2>&1 || true'
-
-alias ttya='watch -n 1 -q 60 '\''find /dev -maxdepth 1 -name "ttyA*"'\'''
 
 alias d=$DOTFILES/zplugins/devenv.sh
 fpath+=("$DOTFILES/zplugins/completions")   # before compinit, which init.zsh runs later
@@ -61,9 +53,12 @@ alias update='
     echo
 
     figlet "Repos Pull"
+	echo -e "\nDotfiles\n========"
     pushd $DOTFILES > /dev/null && {
+		echo -e "Work Setup\n----------"
         git pull
         pushd generic > /dev/null && {
+			echo -e "\nGeneric\n-------"
             git switch main
             git pull
             git switch "chore/work-system"
@@ -72,6 +67,7 @@ alias update='
         }
         popd > /dev/null
     }
+	echo -e "\nGists\n====="
     pushd $GISTS > /dev/null && { git pull; popd > /dev/null }
     echo
 

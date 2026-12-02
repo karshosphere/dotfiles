@@ -14,6 +14,7 @@
     a  = add --all
     ai = add --interactive
     ar = restore --staged
+    as = !$GISTS/git_fuzzy.sh stage_select
 
     b  = branch --all
     bs = !$GISTS/git_fuzzy.sh branch_switch

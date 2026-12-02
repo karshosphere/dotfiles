@@ -117,7 +117,24 @@ require("ibl").setup {
 
 --# Markdown Preview #----------------------------------------------------------
 
-require("markdown-plus").setup()
+-- setup loads every module up front, so it waits for the first markdown buffer
+local function setupMarkdown()
+    require("markdown-plus").setup()
+end
+
+local markdown_open = vim.iter(vim.api.nvim_list_bufs()):any(function(buf)
+    return vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype == 'markdown'
+end)
+
+if markdown_open then
+    setupMarkdown()
+else
+    vim.api.nvim_create_autocmd('FileType', {
+        pattern = 'markdown',
+        once = true,
+        callback = setupMarkdown,
+    })
+end
 
 -- usage
 

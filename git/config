@@ -85,7 +85,7 @@
     x  = reset --soft
     xh = reset --hard
     xv = revert
-    xs = restore
+    xs = !$GISTS/git_fuzzy.sh restore
 
     pushh = push --force-with-lease
     pulll = pull --rebase

@@ -6,7 +6,6 @@ vim.pack.add({
     'https://github.com/kylechui/nvim-surround',         -- more surround actions
     'https://github.com/karnull/ifdef.nvim',             -- surrounding #defines
     'https://github.com/Djancyp/better-comments.nvim',   -- colour coded comments
-	'https://github.com/puremourning/vimspector',        -- debugger
     'https://github.com/lukas-reineke/indent-blankline.nvim',-- indent guides
 	'https://github.com/YousefHadder/markdown-plus.nvim',    -- markdown preview
 })
@@ -17,7 +16,37 @@ require('Comment').setup()
 require("nvim-surround").setup()
 require('ifdef').setup()
 
+
+--# Debugger #------------------------------------------------------------------
+
+-- vimspector probes the python3 provider as it loads, about 80ms, so it waits for first use
+vim.pack.add({ 'https://github.com/puremourning/vimspector' }, { load = false })
 vim.g.vimspector_enable_mappings = 'HUMAN'
+
+local vimspector_keys = {
+    '<F3>', '<F4>', '<F5>', '<F6>', '<F8>', '<F9>', '<F10>', '<F11>', '<F12>',
+    '<leader><F5>', '<leader><F8>', '<leader><F9>',
+}
+
+local function loadVimspector()
+    for _, key in ipairs(vimspector_keys) do
+        pcall(vim.keymap.del, 'n', key)
+    end
+    vim.cmd.packadd('vimspector')
+end
+
+for _, key in ipairs(vimspector_keys) do
+    vim.keymap.set('n', key, function()
+        loadVimspector()
+        vim.api.nvim_feedkeys(vim.keycode(key), 'm', false)
+    end)
+end
+
+vim.api.nvim_create_autocmd('CmdUndefined', {
+    pattern = 'Vimspector*',
+    once = true,
+    callback = loadVimspector,
+})
 
 
 --# Keybinds #------------------------------------------------------------------

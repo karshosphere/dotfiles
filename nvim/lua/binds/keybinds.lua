@@ -155,6 +155,15 @@ Map('n', '<C-w>=', function()
     vim.cmd('wincmd =')
 end)
 
+-- Restacks every split into one column, vertical ones included, then maximises the focused one
+Map('n', '<C-w><Space>', function()
+    for _, win in ipairs(splitWindows()) do
+        vim.api.nvim_win_call(win, function() vim.cmd('wincmd J') end)
+    end
+    vim.t.maximise_focused = true
+    maximiseFocused()
+end)
+
 
 --# Conveniences #--------------------------------------------------------------
 

@@ -29,12 +29,30 @@ vim.cmd[[colorscheme tokyoburn-night]]
 
 --# Statusline #----------------------------------------------------------------
 
+local colors = require("tokyoburn.colors").setup({ transform = true })
+local statusline_theme = require("lualine.themes.tokyoburn")
+statusline_theme.inactive = {
+    a = { bg = colors.green2, fg = colors.black, gui = "bold" },
+    b = { bg = colors.black, fg = colors.green2 },
+    c = { bg = colors.bg_statusline, fg = colors.green2 },
+}
+
 require('lualine').setup({
+    options = { theme = statusline_theme },
     sections = {
         lualine_x = { {
             require("noice").api.statusline.mode.get,
             cond = require("noice").api.statusline.mode.has,
         } },
+    },
+    -- Same as active minus the mode; noice's mode is global so it stays on the focused split
+    inactive_sections = {
+        lualine_a = {},
+        lualine_b = { 'branch', 'diff', 'diagnostics' },
+        lualine_c = { 'filename' },
+        lualine_x = {},
+        lualine_y = { 'progress' },
+        lualine_z = { 'location' },
     },
 })
 

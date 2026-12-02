@@ -5,6 +5,9 @@
 -- |_| |_|\_/ |_|_| |_| |_(_)_|\__,_|\__,_|
 --
 
+-- caches compiled Lua so every require after the first start skips parsing
+vim.loader.enable()
+
 vim.g.mapleader = "\\"
 
 -- bindings

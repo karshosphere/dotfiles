@@ -108,6 +108,62 @@ Map('n', '<C-w>j', '<C-w>J')
 Map('n', '<C-w>k', '<C-w>K')
 Map('n', '<C-w>l', '<C-w>L')
 
+-- <C-w>_ keeps whichever split has focus maximised until <C-w>= evens them out again
+local function splitWindows()
+    return vim.tbl_filter(function(win)
+        return vim.api.nvim_win_get_config(win).relative == ''
+    end, vim.api.nvim_tabpage_list_wins(0))
+end
+
+-- Only windows this turned off get it back, so ones that had it off already stay that way
+local function restoreCursorlines()
+    for _, win in ipairs(splitWindows()) do
+        if vim.w[win].maximise_hid_cursorline then
+            vim.wo[win].cursorline = true
+            vim.w[win].maximise_hid_cursorline = nil
+        end
+    end
+end
+
+-- A one-line minimised split is nothing but its cursorline, which clutters the stack
+local function hideMinimisedCursorlines()
+    local height = vim.api.nvim_win_get_height(0)
+    for _, win in ipairs(splitWindows()) do
+        if vim.api.nvim_win_get_height(win) < height and vim.wo[win].cursorline then
+            vim.wo[win].cursorline = false
+            vim.w[win].maximise_hid_cursorline = true
+        end
+    end
+end
+
+local function maximiseFocused()
+    if vim.t.maximise_focused and vim.api.nvim_win_get_config(0).relative == '' then
+        restoreCursorlines()
+        vim.cmd('wincmd _')
+        hideMinimisedCursorlines()
+    end
+end
+vim.api.nvim_create_autocmd('WinEnter', { callback = maximiseFocused })
+Map('n', '<C-w>_', function()
+    if vim.v.count > 0 then return vim.cmd(vim.v.count .. 'wincmd _') end
+    vim.t.maximise_focused = true
+    maximiseFocused()
+end)
+Map('n', '<C-w>=', function()
+    vim.t.maximise_focused = false
+    restoreCursorlines()
+    vim.cmd('wincmd =')
+end)
+
+-- Restacks every split into one column, vertical ones included, then maximises the focused one
+Map('n', '<C-w><Space>', function()
+    for _, win in ipairs(splitWindows()) do
+        vim.api.nvim_win_call(win, function() vim.cmd('wincmd J') end)
+    end
+    vim.t.maximise_focused = true
+    maximiseFocused()
+end)
+
 
 --# Conveniences #--------------------------------------------------------------
 

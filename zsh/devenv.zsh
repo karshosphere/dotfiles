@@ -7,7 +7,11 @@ v() {
     local n=$(( $(stty size | awk '{print $2}') / 100 ))
     (( n < 1 )) && n=1
     (( ${FILE_COUNT:-$#} < n )) && n=${FILE_COUNT:-$#}
-    "$EDITOR" -O"$n" -- "$@"
+
+    # Files beyond the columns stack under the first one
+    local -a stack=()
+    (( $# > n )) && stack=(-c "1wincmd w | for i in range($n, argc() - 1) | execute 'belowright split' fnameescape(argv(i)) | endfor | 1wincmd w")
+    "$EDITOR" -O"$n" "${stack[@]}" -- "$@"
 }
 
 alias sv="sudo $EDITOR"

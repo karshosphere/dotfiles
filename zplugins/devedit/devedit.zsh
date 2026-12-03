@@ -232,5 +232,9 @@ vi() {
         return 1
     fi
 
-    "${editor_cmd[@]}" -O"$split_count" "${selected_files[@]}"
+    # files that don't fit as columns open as splits under the first one
+    local -a stack=()
+    (( file_count > split_count )) && stack=(-c "1wincmd w | for i in range($split_count, argc() - 1) | execute 'belowright split' fnameescape(argv(i)) | endfor | 1wincmd w")
+
+    "${editor_cmd[@]}" -O"$split_count" "${stack[@]}" "${selected_files[@]}"
 }

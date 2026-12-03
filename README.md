@@ -14,7 +14,7 @@ links back to the rest.
 |-------------|----------------------------------------------------------------------------|
 | `zsh/`      | Shell config split by job, mostly lazy-loaded so the prompt comes up fast  |
 | `zplugins/` | Vendored zsh plugins: defer, syntax highlighting and devedit               |
-| `tmux/`     | tmux with window templates, an fzf session switcher and a ghostnet popup   |
+| `tmux/`     | tmux with window templates and an fzf session switcher                     |
 | `nvim/`     | Neovim on the built-in `vim.pack`, with plugins loaded after startup       |
 | `vimrc`     | Plain Vim, for when Neovim isn't around (claude ctrl+g in docker)          |
 | `git/`      | Git defaults, fzf-powered aliases and a global ignore                      |

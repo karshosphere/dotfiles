@@ -18,8 +18,8 @@ git status -s --show-stash --ignore-submodule ;\
 # Open vim in explore mode
 tmux send -t 4 '$EDITOR +Explore' Enter
 
-# Open copilot
-tmux send -t 1 'copilot --resume --model auto' Enter
+# Open claude
+tmux send -t 1 'claude --resume' Enter
 
 # Select main pane
 tmux selectp -t 2

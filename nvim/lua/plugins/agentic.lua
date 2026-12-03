@@ -1,25 +1,30 @@
 --------------------------------------------------------------------------------
---# Agentic #-------------------------------------------------------------------
+--# Claude Code #-----------------------------------------------------------------
 
 vim.pack.add({
-	'https://github.com/github/copilot.vim',
+    'https://github.com/coder/claudecode.nvim', -- claude code companion
 })
 
-local started = false
+--# Setup #-----------------------------------------------------------------------
 
-vim.keymap.set("n", "<leader><leader>c", function()
-	if not started then
-		started = true
-		vim.notify("Starting Copilot", vim.log.levels.INFO)
-		vim.cmd("Copilot setup")
-		vim.cmd("Copilot enable")
-	else
-		vim.notify("Copilot's already running", vim.log.levels.INFO)
-	end
-end, { desc = "Start Copilot" })
+require('claudecode').setup({
+    terminal = {
+        split_side = 'right',
+        split_width_percentage = 0.30,
+        provider = 'native',
+    },
+})
 
-vim.keymap.set("n", "<leader><leader>C", function()
-	vim.notify("Disabling Copilot", vim.log.levels.INFO)
-	vim.cmd("Copilot disable")
-	started = false
-end, { desc = "Disable Copilot" })
+
+--# Keybinds #--------------------------------------------------------------------
+
+Map('n', '<leader>jj', ':ClaudeCode<CR>')             -- toggle claude
+Map('n', '<leader>jf', ':ClaudeCodeFocus<CR>')        -- focus claude window
+Map('n', '<leader>jr', ':ClaudeCode --resume<CR>')    -- resume last session
+Map('n', '<leader>jc', ':ClaudeCode --continue<CR>')  -- continue conversation
+Map('n', '<leader>jb', ':ClaudeCodeAdd %<CR>')        -- add current buffer
+
+Map('v', '<leader>js', ':ClaudeCodeSend<CR>')         -- send selection
+
+Map('n', '<leader>ja', ':ClaudeCodeDiffAccept<CR>')   -- accept diff
+Map('n', '<leader>jd', ':ClaudeCodeDiffDeny<CR>')     -- deny diff

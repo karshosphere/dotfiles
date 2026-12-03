@@ -8,8 +8,8 @@ tmux \
 # Open vim in explore mode
 tmux send -t 1 '$EDITOR +Explore' Enter
 
-# Open copilot
-tmux send -t 3 'copilot' Enter
+# Open claude
+tmux send -t 3 'claude' Enter
 
 # Select main pane
 tmux selectp -t 2

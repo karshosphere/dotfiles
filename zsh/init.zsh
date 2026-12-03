@@ -54,6 +54,17 @@ compinit_cached() {
     [[ $dump.zwc -nt $dump ]] || zcompile "$dump"
 }
 
+# fzf --zsh prints the same script every time, so it is kept until fzf itself is upgraded
+fzf_cached() {
+    local cache="$XDG_CACHE_HOME/zsh/fzf.zsh"
+    (( $+commands[fzf] )) || return
+
+    if [[ ! -e $cache || $commands[fzf] -nt $cache ]]; then
+        fzf --zsh > "$cache" && zcompile "$cache"
+    fi
+    source "$cache"
+}
+
 # other modules to lazy load
 zsh-defer -t 0 -c '
     # more advanced auto-complete behavirour
@@ -68,6 +79,5 @@ zsh-defer -t 0 -c '
     # Fetch when not in TMux
     [[ -z "$TMUX" && -r "$DOTFILES/fetch.sh" ]] && bash "$DOTFILES/fetch.sh"
 
-    # fzf
-    zsh-defer eval "$(fzf --zsh)"
+    zsh-defer fzf_cached
 '

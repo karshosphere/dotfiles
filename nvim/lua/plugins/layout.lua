@@ -38,9 +38,18 @@ statusline_theme.inactive = {
     c = { bg = colors.bg_statusline, fg = inactive_green },
 }
 
+-- gitgutter already tracks these, so lualine needn't start its own git diff on every buffer switch
+local function gitgutterDiff()
+    if vim.fn.exists('*GitGutterGetHunkSummary') == 0 then return nil end
+    local added, modified, removed = unpack(vim.fn.GitGutterGetHunkSummary())
+    return { added = added, modified = modified, removed = removed }
+end
+local diff = { 'diff', source = gitgutterDiff }
+
 require('lualine').setup({
     options = { theme = statusline_theme },
     sections = {
+        lualine_b = { 'branch', diff, 'diagnostics' },
         lualine_x = { {
             require("noice").api.statusline.mode.get,
             cond = require("noice").api.statusline.mode.has,
@@ -49,7 +58,7 @@ require('lualine').setup({
     -- Filename leads where the mode and branch were; noice's mode is global so it stays on the focused split
     inactive_sections = {
         lualine_a = { 'filename' },
-        lualine_b = { 'diff', 'diagnostics' },
+        lualine_b = { diff, 'diagnostics' },
         lualine_c = {},
         lualine_x = {},
         lualine_y = {},

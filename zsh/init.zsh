@@ -25,19 +25,20 @@ export GPG_TTY=$TTY     # $TTY is a zsh param: no fork, unlike $(tty)
 # Integrations -----------------------------------------------------------------
 
 # Plugins
+# -dmp: deferred files never touch the prompt, so skip re-running precmd (a git status in a repo) after each
 source "$DOTFILES/zplugins/defer/zsh-defer.plugin.zsh"
-zsh-defer source "$DOTFILES/zplugins/highlighting/zsh-syntax-highlighting.zsh"
-zsh-defer source "$DOTFILES/zplugins/devedit/devedit.zsh"
+zsh-defer -dmp source "$DOTFILES/zplugins/highlighting/zsh-syntax-highlighting.zsh"
+zsh-defer -dmp source "$DOTFILES/zplugins/devedit/devedit.zsh"
 
 # Other Configs
 source "$DOTFILES/zsh/prompt.zsh"
-zsh-defer source "$DOTFILES/zsh/navigations.zsh"  # file processing
-zsh-defer source "$DOTFILES/zsh/defines.zsh"      # common basic defines
-zsh-defer source "$DOTFILES/zsh/management.zsh"   # manage config files
-zsh-defer source "$DOTFILES/zsh/convenience.zsh"  # aliases & keybinds
-zsh-defer source "$DOTFILES/zsh/devenv.zsh"       # development shortcuts
-zsh-defer source "$DOTFILES/zsh/projects.zsh"     # pinit, pupdate, bench
-zsh-defer source "$DOTFILES/zsh/hacks.zsh"        # :)
+zsh-defer -dmp source "$DOTFILES/zsh/navigations.zsh"  # file processing
+zsh-defer -dmp source "$DOTFILES/zsh/defines.zsh"      # common basic defines
+zsh-defer -dmp source "$DOTFILES/zsh/management.zsh"   # manage config files
+zsh-defer -dmp source "$DOTFILES/zsh/convenience.zsh"  # aliases & keybinds
+zsh-defer -dmp source "$DOTFILES/zsh/devenv.zsh"       # development shortcuts
+zsh-defer -dmp source "$DOTFILES/zsh/projects.zsh"     # pinit, pupdate, bench
+zsh-defer -dmp source "$DOTFILES/zsh/hacks.zsh"        # :)
 
 # -d is the only way to place the dump file. A bare path argument ends
 # compinit option parsing and is dropped, so the dump would land in ~/.zcompdump.
@@ -66,7 +67,7 @@ fzf_cached() {
 }
 
 # other modules to lazy load
-zsh-defer -t 0 -c '
+zsh-defer -dmp -t 0 -c '
     # more advanced auto-complete behavirour
     zstyle ":completion:*" matcher-list "m:{a-z}={A-Za-z}"
     zstyle ":completion:*" menu select
@@ -79,5 +80,5 @@ zsh-defer -t 0 -c '
     # Fetch when not in TMux
     [[ -z "$TMUX" && -r "$DOTFILES/fetch.sh" ]] && bash "$DOTFILES/fetch.sh"
 
-    zsh-defer fzf_cached
+    zsh-defer -dmp fzf_cached
 '

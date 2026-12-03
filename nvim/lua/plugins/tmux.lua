@@ -15,7 +15,7 @@ require('switchboard').setup({
 
     commands = {
         lazygit = "lazygit",
-        copilot = 'co',
+        claude = 'claude',
     },
 
     build_run_config = {{
@@ -78,7 +78,7 @@ Map('n', '<leader>dd', ':Switchboard overlay debug<CR>')
 Map('n', '<leader>db', ':Switchboard background debug<CR>')
 
 Map('n', '<leader>gg', ':Switchboard overlay lazygit<CR>')
-Map('n', '<leader>a', ':Switchboard overlay copilot<CR>')
+Map('n', '<leader>a', ':Switchboard overlay claude<CR>')
 
 Map('ni', '<leader>il', ':Switchboard bind label<CR>')
 Map('ni', '<leader>ii', ':Switchboard bind import<CR>')

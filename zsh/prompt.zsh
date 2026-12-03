@@ -8,17 +8,23 @@ source "$DOTFILES/zsh/icon.zsh" 2>/dev/null || source "${${(%):-%N}:A:h}/icon.zs
 precmd() {
     [[ "${EUID}" -eq 0 ]] && prompeter="#" || prompeter="\$"
 
-    local git_root
-    git_root=$(git rev-parse --show-toplevel 2>/dev/null) || {
+    # Walks up to the nearest .git (a file in worktrees and submodules) instead of forking git rev-parse
+    local git_root=${PWD:A}
+    until [[ -e $git_root/.git || $git_root == / ]]; do
+        git_root=${git_root:h}
+    done
+
+    if [[ ! -e $git_root/.git || ${PWD:A} == */.git(|/*) ]]; then
         PROMPT=$'\n'"${PROMPT_ICON}"$' %F{12}%~%f\n%F{4}'"$prompeter"' %f'
-            return
-        }
+        return
+    fi
 
     local rel="${${PWD:A}#${git_root:A}}"
     local project="${git_root:t}"
 
+    # Optional locks let status save the index it refreshes, or every prompt after a checkout re-reads each file
     local out
-    out=$(git --no-optional-locks status --porcelain=v2 --branch \
+    out=$(git status --porcelain=v2 --branch \
         --untracked-files=normal --ignore-submodules 2>/dev/null)
     local -a lines=("${(@f)out}")
 

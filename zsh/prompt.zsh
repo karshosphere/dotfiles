@@ -17,8 +17,9 @@ precmd() {
     local rel="${${PWD:A}#${git_root:A}}"
     local project="${git_root:t}"
 
+    # Optional locks let status save the index it refreshes, or every prompt after a checkout re-reads each file
     local out
-    out=$(git --no-optional-locks status --porcelain=v2 --branch \
+    out=$(git status --porcelain=v2 --branch \
         --untracked-files=normal --ignore-submodules 2>/dev/null)
     local -a lines=("${(@f)out}")
 

@@ -2,7 +2,6 @@
 --# TMUX Related Plugins #------------------------------------------------------
 
 vim.pack.add({
-    'https://github.com/christoomey/vim-tmux-navigator', -- vim tmux keybinds
     'https://github.com/karnull/switchboard.nvim',       -- execute in tmux
 })
 

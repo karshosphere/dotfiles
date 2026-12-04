@@ -143,9 +143,3 @@ for _, buf in ipairs(vim.api.nvim_list_bufs()) do
         start(buf)
     end
 end
-
--- Neither conf nor tmux has a parser, so .conf stays on regex syntax -- but
--- the fragments tmux.conf sources type as `conf`, missing nvim's tmux syntax.
-vim.filetype.add({
-    pattern = { ['.*/tmux/.*%.conf'] = 'tmux' },
-})

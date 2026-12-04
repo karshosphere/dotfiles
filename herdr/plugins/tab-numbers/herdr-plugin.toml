@@ -1,0 +1,25 @@
+id = "karnull.tab-numbers"
+name = "Tab numbers"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Keeps renamed tabs numbered by position, as tmux windows are"
+platforms = ["linux", "macos"]
+
+[[startup]]
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "tab.created"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "tab.closed"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "tab.moved"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "tab.renamed"
+command = ["sh", "renumber.sh"]

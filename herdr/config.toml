@@ -1,0 +1,118 @@
+#
+# ------------------------------------------------------------------------------
+#    _                  _
+#   | |__   ___ _ __ __| |_ __
+#   | '_ \ / _ \ '__/ _` | '__|
+#   | | | |  __/ | | (_| | |
+#   |_| |_|\___|_|  \__,_|_|
+# ------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------
+
+# <ctrl+space>+, reload config
+# herdr --default-config prints every key with its default
+
+onboarding = false
+
+
+# --# KEYS #--------------------------------------------------------------------
+
+[keys]
+prefix = "ctrl+space"
+help = "prefix+?"
+reload_config = "prefix+comma"
+detach = "prefix+d"
+toggle_sidebar = "prefix+space"
+
+# --- panes --------------------------------------------------------------------
+
+# h side by side, v stacked, as tmux's split-window -h / -v
+split_vertical = "prefix+h"
+split_horizontal = "prefix+v"
+
+# ctrl+h/j/k/l run navigate.sh instead, which lets Neovim's splits go first
+focus_pane_left = ""
+focus_pane_down = ""
+focus_pane_up = ""
+focus_pane_right = ""
+
+# the last pane, even in another workspace, as tmux's switch-client -l
+last_pane = "prefix+p"
+
+close_pane = "prefix+x"
+zoom = "prefix+z"
+resize_mode = "prefix+m"
+copy_mode = "prefix+["
+
+# --- tabs ---------------------------------------------------------------------
+
+new_tab = "prefix+c"
+rename_tab = "prefix+r"
+next_tab = "prefix+n"
+previous_tab = "prefix+b"
+switch_tab = ["prefix+1..9", "alt+1..9"]
+
+# --- workspaces ---------------------------------------------------------------
+
+new_workspace = "prefix+0"
+rename_workspace = "prefix+shift+r"
+goto = "alt+backtick"
+
+# prefix+w, then j/k through workspaces and ctrl+h/j/k/l through panes
+workspace_picker = "prefix+w"
+navigate_workspace_up = "k"
+navigate_workspace_down = "j"
+navigate_pane_left = "ctrl+h"
+navigate_pane_down = "ctrl+j"
+navigate_pane_up = "ctrl+k"
+navigate_pane_right = "ctrl+l"
+
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "~/.config/herdr/navigate.sh left"
+description = "focus pane left, Neovim splits first"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "~/.config/herdr/navigate.sh down"
+description = "focus pane down, Neovim splits first"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "~/.config/herdr/navigate.sh up"
+description = "focus pane up, Neovim splits first"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "~/.config/herdr/navigate.sh right"
+description = "focus pane right, Neovim splits first"
+
+
+# --# BEHAVIOUR #---------------------------------------------------------------
+
+[terminal]
+new_cwd = "follow"
+
+[ui]
+prompt_new_tab_name = false
+prompt_new_workspace_name = true
+sidebar_start_collapsed = true
+sidebar_collapsed_mode = "hidden"
+
+# tmux-style shared dividers, no frame around the outside
+pane_borders = "always"
+pane_outer_borders = false
+pane_gaps = false
+pane_scrollbars = false
+
+
+# --# LAYOUT #------------------------------------------------------------------
+
+[theme]
+name = "vesper"
+
+[theme.custom]
+accent = "#9ecb91"

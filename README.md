@@ -1,6 +1,6 @@
 # Dotfiles
 
-Karnull's terminal setup: zsh, tmux and Neovim, shared across a Mac, a home
+Karnull's terminal setup: zsh, herdr and Neovim, shared across a Mac, a home
 server, a Raspberry Pi and a work machine. Anything every machine uses lives on
 `main`; anything tied to one machine lives on that machine's `sys/` branch and
 links back to the rest.
@@ -14,7 +14,7 @@ links back to the rest.
 |-------------|----------------------------------------------------------------------------|
 | `zsh/`      | Shell config split by job, mostly lazy-loaded so the prompt comes up fast  |
 | `zplugins/` | Vendored zsh plugins: defer, syntax highlighting and devedit               |
-| `tmux/`     | tmux with window templates and an fzf session switcher                     |
+| `herdr/`    | herdr, the terminal workspace manager, keyed like the old tmux setup       |
 | `nvim/`     | Neovim on the built-in `vim.pack`, with plugins loaded after startup       |
 | `vimrc`     | Plain Vim, for when Neovim isn't around (claude ctrl+g in docker)          |
 | `git/`      | Git defaults, fzf-powered aliases and a global ignore                      |
@@ -46,7 +46,7 @@ machine picks them up on its next update.
 Retired, but kept for reference:
 
 * [`x/tools`](https://github.com/karshosphere/dotfiles/tree/x/tools):
-  configs for tools no longer in use
+  configs for tools no longer in use, tmux among them
 * [`x/system`](https://github.com/karshosphere/dotfiles/tree/x/system):
   the old layout, one branch with a folder per system
 * [`x/star`](https://github.com/karshosphere/dotfiles/tree/x/star):

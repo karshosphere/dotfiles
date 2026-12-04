@@ -27,43 +27,6 @@ alias zupdate="source ~/.zshrc"
 alias ztime="time zsh -i -c exit"
 
 
-# TMux --------------------------------------------------------------------------------------------
-
-tedit() {
-    pushd $DOTFILES/tmux > /dev/null;
-    vi conf .
-    popd > /dev/null
-}
-
-alias tupdate="tmux source-file $DOTFILES/tmux/tmux.conf"
-
-tm() {
-    local sessions session
-    sessions=$(tmux ls 2>/dev/null)
-
-    if [[ -z "$sessions" ]]; then
-        echo "Session Create"
-        tmux
-        return
-    fi
-
-    [[ -n "$TMUX" ]] && echo "Sessions Switch" || echo "Session Connect"
-
-    session=$(
-        print -r -- "$sessions" |
-            fzf --height=30% --border=rounded |
-            cut -f 1 -d ':'
-    )
-
-    [[ -z "$session" ]] && return
-
-    if [[ -n "$TMUX" ]]; then
-        tmux switch-client -t "$session"
-    else
-        tmux attach-session -t "$session"
-    fi
-}
-
 # Herdr -------------------------------------------------------------------------------------------
 
 alias hedit="$EDITOR $DOTFILES/herdr/config.toml"

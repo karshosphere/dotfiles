@@ -9,6 +9,7 @@ vim.pack.add({
     'https://github.com/sindrets/diffview.nvim',     -- git diffview
     'https://github.com/nvim-tree/nvim-web-devicons',-- nerdfonts (req diffview)
     'https://github.com/nvim-lualine/lualine.nvim',  -- statusbar
+    'https://github.com/christoomey/vim-tmux-navigator', -- tmux pane keys, wanted even in quick edits
 })
 
 

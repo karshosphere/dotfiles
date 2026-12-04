@@ -108,6 +108,19 @@ Map('n', '<C-w>j', '<C-w>J')
 Map('n', '<C-w>k', '<C-w>K')
 Map('n', '<C-w>l', '<C-w>L')
 
+-- herdr hands <C-h/j/k/l> to Neovim first; from the edge split they carry on into the next herdr pane
+local function navigate(key, direction)
+    local win = vim.api.nvim_get_current_win()
+    vim.cmd.wincmd(key)
+    if vim.env.HERDR_PANE_ID and win == vim.api.nvim_get_current_win() then
+        vim.system({ 'herdr', 'pane', 'focus', '--direction', direction, '--current' })
+    end
+end
+Map('n', '<C-h>', function() navigate('h', 'left') end)
+Map('n', '<C-j>', function() navigate('j', 'down') end)
+Map('n', '<C-k>', function() navigate('k', 'up') end)
+Map('n', '<C-l>', function() navigate('l', 'right') end)
+
 -- <C-w>_ keeps whichever split has focus maximised until <C-w>= evens them out again
 local function splitWindows()
     return vim.tbl_filter(function(win)

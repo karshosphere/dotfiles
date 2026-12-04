@@ -77,8 +77,8 @@ zsh-defer -dmp -t 0 -c '
 
     compinit_cached
 
-    # Fetch when not in TMux
-    [[ -z "$TMUX" && -r "$DOTFILES/fetch.sh" ]] && bash "$DOTFILES/fetch.sh"
+    # Fetch when not in Herdr
+    [[ -z "$HERDR_ENV" && -r "$DOTFILES/fetch.sh" ]] && bash "$DOTFILES/fetch.sh"
 
     zsh-defer -dmp fzf_cached
 '

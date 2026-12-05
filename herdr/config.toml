@@ -49,11 +49,12 @@ new_tab = "prefix+c"
 rename_tab = "prefix+r"
 next_tab = "prefix+n"
 previous_tab = "prefix+b"
-switch_tab = ["prefix+1..9", "alt+1..9"]
+switch_tab = "alt+1..9"
 
 # --- workspaces ---------------------------------------------------------------
 
 new_workspace = "prefix+0"
+switch_workspace = "prefix+1..9"
 rename_workspace = "prefix+shift+r"
 goto = "alt+backtick"
 

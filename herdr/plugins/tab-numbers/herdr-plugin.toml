@@ -16,6 +16,19 @@ command = ["sh", "renumber.sh"]
 on = "tab.closed"
 command = ["sh", "renumber.sh"]
 
+# closing, exiting or moving out a tab's last pane removes the tab without a tab.closed
+[[events]]
+on = "pane.closed"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "pane.exited"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "pane.moved"
+command = ["sh", "renumber.sh"]
+
 [[events]]
 on = "tab.moved"
 command = ["sh", "renumber.sh"]

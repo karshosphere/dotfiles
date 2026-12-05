@@ -4,15 +4,8 @@
 # close and move; unnamed tabs already show their live number
 herdr=${HERDR_BIN_PATH:-herdr}
 
-# events name their workspace, so only that one is renumbered; startup does all
-case $HERDR_PLUGIN_EVENT_JSON in
-    *'"workspace_id":"'*)
-        workspace=${HERDR_PLUGIN_EVENT_JSON#*\"workspace_id\":\"}
-        workspace=${workspace%%\"*}
-        ;;
-esac
-
-"$herdr" tab list ${workspace:+--workspace "$workspace"} | awk '
+# one call lists every workspace's tabs, so all are renumbered for the same cost as one
+"$herdr" tab list | awk '
     function renumber(   name, numbered) {
         position[ws]++
         if (label ~ /^[0-9]+$/) return

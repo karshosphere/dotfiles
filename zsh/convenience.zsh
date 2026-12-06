@@ -29,6 +29,31 @@ alias killnrfconnect='pkill -9 -f "/opt/nrf-desktop/nrfconnect" >/dev/null 2>&1 
 alias d=$DOTFILES/zplugins/devenv.sh
 fpath+=("$DOTFILES/zplugins/completions")   # before compinit, which init.zsh runs later
 
+# herdr only takes an agent's name once it has seen the agent start, so this retries
+_claude_name_agent() {
+    local name tries=30
+    name=$(echo "$1" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9_-]\{1,\}/-/g; s/^-*//; s/-*$//' | cut -c1-32)
+    [[ $name =~ ^[a-z] ]] || return 0
+    while (( tries-- )); do
+        sleep 1
+        "${HERDR_BIN_PATH:-herdr}" agent rename "$HERDR_PANE_ID" "$name" 2>&1 | grep -q '"agent_not_found"' || return 0
+    done
+}
+
+# Names the herdr pane and agent after the repository while claude runs
+claude() {
+    [[ -n $HERDR_PANE_ID ]] || { command claude "$@"; return; }
+    local project=${$(git rev-parse --show-toplevel 2>/dev/null):-$PWD} namer ret
+    "${HERDR_BIN_PATH:-herdr}" pane rename "$HERDR_PANE_ID" "${project:t}" > /dev/null 2>&1
+    _claude_name_agent "${project:t}" > /dev/null 2>&1 < /dev/null &!
+    namer=$!
+    command claude "$@"
+    ret=$?
+    kill $namer 2> /dev/null
+    "${HERDR_BIN_PATH:-herdr}" pane rename "$HERDR_PANE_ID" --clear > /dev/null 2>&1
+    return $ret
+}
+
 
 #- Telemetry ---------------------------------------------------------------------------------------
 

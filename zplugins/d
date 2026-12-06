@@ -493,7 +493,7 @@ claude_remote() {
     ensure_running
     local name remote started status
     name=$(character)
-    remote=(docker exec -w "$(workdir)" "$CONTAINER" claude remote-control --permission-mode auto --name "${name:-$CONTAINER}")
+    remote=(docker exec -w "$PROJECT_DIR" "$CONTAINER" claude remote-control --permission-mode auto --name "${name:-$CONTAINER}")
     # --continue fails at once when nothing was recorded here recently; a later failure is a session ending
     started=$SECONDS
     "${remote[@]}" --continue && exit
@@ -577,7 +577,7 @@ name works too. A missing or unknown name opens a picker, current project first.
 
   cd [project]                  print the project's path, for a shell function to cd into
   claude [project] [-- args]    run claude in the project's folder, starting its container if needed
-  claude-remote [project]       run claude with a remote connection, resuming the last session here
+  claude-remote [project]       run claude remotely in the project's folder, resuming its last session
   connect [project]             open a shell in the project's container
   exec [project --] <command>   run a command in the project's container
   logs [project] [args]         follow the container's output

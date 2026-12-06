@@ -46,7 +46,7 @@ copy_mode = "prefix+["
 # --- tabs ---------------------------------------------------------------------
 
 new_tab = "prefix+c"
-rename_tab = "prefix+r"
+rename_tab = ""
 next_tab = "prefix+n"
 previous_tab = "prefix+b"
 switch_tab = "alt+1..9"
@@ -55,7 +55,7 @@ switch_tab = "alt+1..9"
 
 new_workspace = "prefix+0"
 switch_workspace = "prefix+1..9"
-rename_workspace = "prefix+shift+r"
+rename_workspace = ""
 goto = "alt+backtick"
 
 # prefix+w, then j/k through workspaces and ctrl+h/j/k/l through panes
@@ -90,6 +90,19 @@ key = "ctrl+l"
 type = "shell"
 command = "~/.config/herdr/navigate.sh right"
 description = "focus pane right, Neovim splits first"
+
+# herdr's own rename boxes start filled with the old name; herdr-index's start empty
+[[keys.command]]
+key = "prefix+r"
+type = "plugin_action"
+command = "karnull.herdr-index.rename-tab"
+description = "rename tab"
+
+[[keys.command]]
+key = "prefix+shift+r"
+type = "plugin_action"
+command = "karnull.herdr-index.rename-workspace"
+description = "rename workspace"
 
 
 # --# BEHAVIOUR #---------------------------------------------------------------

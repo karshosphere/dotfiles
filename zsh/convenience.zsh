@@ -64,3 +64,5 @@ d() {
     fi
 }
 
+# before compinit, which runs later in the deferred queue; _d only loads on the first d<Tab>
+(( ${fpath[(Ie)$DOTFILES/zplugins/completions]} )) || fpath+=("$DOTFILES/zplugins/completions")

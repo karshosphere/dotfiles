@@ -2,3 +2,10 @@
 
 nvim/nvim-pack-lock.json
 zsh/hacks.zsh
+
+# herdr keeps its runtime state beside config.toml, in the folder linked here
+herdr/.plugins.lock
+herdr/herdr-server.log*
+herdr/plugins.json
+herdr/session-snapshots/
+herdr/session.json

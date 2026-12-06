@@ -123,10 +123,10 @@ prompt_new_workspace_name = true
 sidebar_start_collapsed = true
 sidebar_collapsed_mode = "hidden"
 
-# tmux-style shared dividers, no frame around the outside
+# every pane framed on its own, a lone one included
 pane_borders = "always"
-pane_outer_borders = false
-pane_gaps = false
+pane_outer_borders = true
+pane_gaps = true
 pane_scrollbars = false
 
 

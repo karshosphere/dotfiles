@@ -452,6 +452,23 @@ single() {
     use_project "$project"
 }
 
+name_pane() {
+    [[ -n $HERDR_PANE_ID ]] || return 0
+    "${HERDR_BIN_PATH:-herdr}" pane rename "$HERDR_PANE_ID" "$1" > /dev/null 2>&1
+}
+
+# herdr only takes an agent's name once it has seen the agent start, so this waits in the background
+name_agent() {
+    [[ -n $HERDR_PANE_ID ]] || return 0
+    local name tries=30
+    name=$(slugify "$1" | cut -c1-32)
+    [[ $name =~ ^[a-z] ]] || return 0
+    while (( tries-- )); do
+        sleep 1
+        "${HERDR_BIN_PATH:-herdr}" agent rename "$HERDR_PANE_ID" "$name" 2>&1 | grep -q '"agent_not_found"' || return 0
+    done
+}
+
 ensure_running() {
     is_running && return
     echo "Starting $CONTAINER" >&2
@@ -465,6 +482,8 @@ claude() {
     [[ $1 == -- ]] && shift
     single "$name" claude
     ensure_running
+    name_pane "$PROJECT"
+    name_agent "$PROJECT" > /dev/null 2>&1 < /dev/null &
     # herdr only sees docker in front, so it is told which agent's screen to read
     HERDR_AGENT=claude exec docker exec -ti -w "$PROJECT_DIR" "$CONTAINER" claude "$@"
 }

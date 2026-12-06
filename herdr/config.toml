@@ -118,17 +118,32 @@ sidebar_start_collapsed = true
 sidebar_collapsed_mode = "hidden"
 hide_tab_bar_when_single_tab = true
 
+# twice the stock widths
+sidebar_width = 52
+sidebar_min_width = 36
+sidebar_max_width = 72
+
 # every pane framed on its own, a lone one included
 pane_borders = "always"
 pane_outer_borders = true
 pane_gaps = true
 pane_scrollbars = false
 
+status_indicators = "symbols"
+
+# agents changing state in background workspaces pop a toast inside herdr and play a sound
+[ui.toast]
+delivery = "herdr"
+
+[ui.sound]
+enabled = true
+
 
 # --# LAYOUT #------------------------------------------------------------------
 
 [theme]
 name = "vesper"
+auto_switch = false
 
 [theme.custom]
 accent = "#9ecb91"

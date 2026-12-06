@@ -58,6 +58,8 @@ new_workspace = "prefix+0"
 switch_workspace = "prefix+1..9"
 rename_workspace = ""
 goto = "alt+backtick"
+previous_workspace = "prefix+shift+b"
+next_workspace = "prefix+shift+n"
 
 # prefix+w, then j/k through workspaces and ctrl+h/j/k/l through panes
 workspace_picker = "prefix+w"
@@ -67,6 +69,12 @@ navigate_pane_left = "ctrl+h"
 navigate_pane_down = "ctrl+j"
 navigate_pane_up = "ctrl+k"
 navigate_pane_right = "ctrl+l"
+
+# --- agents -------------------------------------------------------------------
+
+previous_agent = "prefix+alt+b"
+next_agent = "prefix+alt+n"
+focus_agent = "prefix+shift+1..9"
 
 [[keys.command]]
 key = "ctrl+h"

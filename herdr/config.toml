@@ -129,6 +129,8 @@ pane_outer_borders = true
 pane_gaps = true
 pane_scrollbars = false
 
+status_indicators = "symbols"
+
 
 # --# LAYOUT #------------------------------------------------------------------
 

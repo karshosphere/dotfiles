@@ -1,0 +1,45 @@
+#compdef d
+
+# Project names come from a glob rather than calling d, so completing costs no process
+local -a commands projects containers
+local p slug envs=${DEVENV_HOME:-$HOME/.local/blackice/devenv}
+commands=(
+    'cd:go to a project'
+    'claude:run claude in a project, starting its container if needed'
+    'claude-remote:run claude with a remote connection'
+    'connect:open a shell in a project'
+    'exec:run a command in a project'
+    'logs:follow a project container'"'"'s output'
+    'up:start containers'
+    'down:stop containers'
+    'restart:restart containers'
+    'delete:remove containers'
+    'update:apply template changes'
+    'init:create a project from the template'
+    'list:list every project'
+    'ui:open lazydocker'
+    'help:show the help'
+)
+projects=(${DEVENV_PROJECTS:-$HOME/Blackwall}/*(N/:t))
+
+# only projects with a container definition, found by the slug d names their container with
+for p in $projects; do
+    slug=${${${(L)p}//[^a-z0-9_-]##/-}##-#}
+    [[ -f $envs/${slug%%-#}/compose.yaml ]] && containers+=($p)
+done
+
+if (( CURRENT == 2 )); then
+    _describe 'command' commands
+    return
+fi
+
+case $words[2] in
+    up|down|restart|delete|update|start|stop|r|rm|u)
+        compadd -a containers
+        compadd -- --all
+        ;;
+    claude|claude-remote|cr|connect|c|logs|exec|e)
+        (( CURRENT == 3 )) && compadd -a containers ;;
+    cd)
+        (( CURRENT == 3 )) && compadd -a projects ;;
+esac

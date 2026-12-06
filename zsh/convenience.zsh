@@ -51,3 +51,18 @@ alias update='
     sudo apt autoremove;
     sudo apt autoclean
 '
+
+#- Containers --------------------------------------------------------------------------------------
+
+# A script cannot cd its caller, so d cd prints the path and this goes there
+d() {
+    if [[ $1 == cd ]]; then
+        local dir
+        dir=$("$DOTFILES/zplugins/d" "$@") && [[ -n $dir ]] && cd -- "$dir"
+    else
+        "$DOTFILES/zplugins/d" "$@"
+    fi
+}
+
+# before compinit, which runs later in the deferred queue; _d only loads on the first d<Tab>
+(( ${fpath[(Ie)$DOTFILES/zplugins/completions]} )) || fpath+=("$DOTFILES/zplugins/completions")

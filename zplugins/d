@@ -466,7 +466,7 @@ claude() {
     single "$name" claude
     ensure_running
     # herdr only sees docker in front, so it is told which agent's screen to read
-    HERDR_AGENT=claude exec docker exec -ti -w "$(workdir)" "$CONTAINER" claude "$@"
+    HERDR_AGENT=claude exec docker exec -ti -w "$PROJECT_DIR" "$CONTAINER" claude "$@"
 }
 
 claude_remote() {
@@ -526,7 +526,7 @@ list() {
     done < <(container_projects)
 }
 
-# fzf's preview for one project: its container, then where its main checkout is
+# fzf's preview for one project: its container, then what is in its folder
 preview() {
     local states state
     PROJECT=$1
@@ -543,11 +543,7 @@ preview() {
         echo "${GREY}no container definition${RESET}"
     fi
     echo
-    if [[ -d $PROJECT_DIR/main ]]; then
-        untrusted_git -C "$PROJECT_DIR/main" log --oneline --decorate --color=always -n 30 2> /dev/null
-    else
-        ls -1 "$PROJECT_DIR" 2> /dev/null | head -30
-    fi
+    ls -A1 --color=always --group-directories-first "$PROJECT_DIR" 2> /dev/null
 }
 
 
@@ -561,7 +557,7 @@ Projects are folders in $PROJECTS_DIR, named as they are there; the container
 name works too. A missing or unknown name opens a picker, current project first.
 
   cd [project]                  print the project's path, for a shell function to cd into
-  claude [project] [-- args]    run claude in the project's container, starting it first if needed
+  claude [project] [-- args]    run claude in the project's folder, starting its container if needed
   claude-remote [project]       run claude with a remote connection, resuming the last session here
   connect [project]             open a shell in the project's container
   exec [project --] <command>   run a command in the project's container

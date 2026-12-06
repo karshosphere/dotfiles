@@ -38,7 +38,7 @@ focus_pane_right = ""
 # the last pane, even in another workspace, as tmux's switch-client -l
 last_pane = "prefix+p"
 
-rename_pane = ""
+rename_pane = "prefix+r"
 close_pane = "prefix+x"
 zoom = "prefix+z"
 resize_mode = "prefix+m"
@@ -93,12 +93,6 @@ command = "~/.config/herdr/navigate.sh right"
 description = "focus pane right, Neovim splits first"
 
 # herdr's own rename boxes start filled with the old name; herdr-index's start empty
-[[keys.command]]
-key = "prefix+r"
-type = "plugin_action"
-command = "karnull.herdr-index.rename-pane"
-description = "rename pane"
-
 [[keys.command]]
 key = "prefix+shift+r"
 type = "plugin_action"

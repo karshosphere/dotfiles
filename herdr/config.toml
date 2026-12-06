@@ -131,6 +131,13 @@ pane_scrollbars = false
 
 status_indicators = "symbols"
 
+# agents changing state in background workspaces pop a toast inside herdr and play a sound
+[ui.toast]
+delivery = "herdr"
+
+[ui.sound]
+enabled = true
+
 
 # --# LAYOUT #------------------------------------------------------------------
 

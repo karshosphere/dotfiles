@@ -118,6 +118,11 @@ sidebar_start_collapsed = true
 sidebar_collapsed_mode = "hidden"
 hide_tab_bar_when_single_tab = true
 
+# twice the stock widths
+sidebar_width = 52
+sidebar_min_width = 36
+sidebar_max_width = 72
+
 # every pane framed on its own, a lone one included
 pane_borders = "always"
 pane_outer_borders = true

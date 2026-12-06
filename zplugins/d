@@ -470,8 +470,40 @@ claude() {
 }
 
 claude_remote() {
+    [[ $1 == --all ]] && { remote_all; return; }
     single "$1" claude-remote
     ensure_running
+    remote_session
+}
+
+# One session per running container, each line marked with its project, until every one ends
+remote_all() {
+    local states name status=0 pid
+    local -a pids=()
+    states=$(container_states)
+    # background jobs ignore Ctrl-C in a script, so it is passed on to all of them
+    trap 'trap - INT TERM; kill 0' INT TERM
+    while IFS= read -r name; do
+        [[ $(state_of "$name" "$states") == running ]] || continue
+        ( set -o pipefail; { use_project "$name"; remote_session; } 2>&1 | label "$name" ) &
+        pids+=($!)
+    done < <(container_projects)
+    (( ${#pids[@]} )) || die "claude-remote: no running containers"
+    for pid in "${pids[@]}"; do
+        wait "$pid" || status=1
+    done
+    return "$status"
+}
+
+# read rather than awk, as mawk holds input back until a block fills
+label() {
+    local line
+    while IFS= read -r line || [[ -n $line ]]; do
+        printf '%s: %s\n' "$1" "$line"
+    done
+}
+
+remote_session() {
     local name remote started status
     name=$(character)
     remote=(docker exec -w "$PROJECT_DIR" "$CONTAINER" claude remote-control --permission-mode auto --name "${name:-$CONTAINER}")
@@ -558,7 +590,8 @@ name works too. A missing or unknown name opens a picker, current project first.
 
   cd [project]                  print the project's path, for a shell function to cd into
   claude [project] [-- args]    run claude in the project's folder, starting its container if needed
-  claude-remote [project]       run claude remotely in the project's folder, resuming its last session
+  claude-remote [project|--all] run claude remotely in the project's folder, resuming its last session,
+                                or in every running container
   connect [project]             open a shell in the project's container
   exec [project --] <command>   run a command in the project's container
   logs [project] [args]         follow the container's output

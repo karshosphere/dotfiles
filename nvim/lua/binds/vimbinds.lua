@@ -56,7 +56,6 @@ vim.g.netrw_liststyle = 3
 vim.g.netrw_sort_options = "i"
 vim.g.netrw_bufsettings = "noma nomod nu nobl nowrap ro rnu"
 
--- with no clipboard tool installed, copy through the terminal with OSC 52, which herdr forwards
 local function useOsc52Clipboard()
     local osc52 = require("vim.ui.clipboard.osc52")
     -- terminals rarely answer OSC 52 reads, so paste from what was last yanked here
@@ -68,20 +67,24 @@ local function useOsc52Clipboard()
         copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
         paste = { ["+"] = paste, ["*"] = paste },
     }
-    -- the provider's own documented reload, since probing it above already settled on "no provider"
-    vim.g.loaded_clipboard_provider = nil
-    vim.cmd("runtime autoload/provider/clipboard.vim")
+end
+
+-- servers and WSL have no clipboard tool Neovim knows, so copy over the terminal with OSC 52, which herdr forwards
+local function copiesOverTerminal()
+    if vim.fn.has("wsl") == 1 then
+        return true
+    end
+    return vim.fn.has("mac") == 0 and not vim.env.DISPLAY and not vim.env.WAYLAND_DISPLAY
 end
 
 -- load after loading the editor
 vim.api.nvim_create_autocmd("VimEnter", {
     callback = function()
         vim.schedule(function()
-            if vim.fn["provider#clipboard#Executable"]() == "" then
+            if copiesOverTerminal() then
                 useOsc52Clipboard()
             end
             vim.o.clipboard = "unnamedplus"
-            vim.cmd('set rtp+=/opt/homebrew/opt/fzf')
         end)
     end,
 })

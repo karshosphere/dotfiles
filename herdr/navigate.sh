@@ -13,8 +13,16 @@ case $1 in
     *)     exit 1 ;;
 esac
 
-if "$herdr" pane process-info --pane "$pane" | grep -q '"name":"nvim"'; then
-    "$herdr" pane send-keys "$pane" "$key"
-else
-    "$herdr" pane focus --direction "$1" --pane "$pane"
-fi
+case $("$herdr" pane process-info --pane "$pane") in
+    *'"name":"nvim"'*) owner=nvim ;;
+    *'"name":"fzf"'*)  owner=fzf ;;
+    *)                 owner= ;;
+esac
+
+# fzf binds ctrl+j/k to down and up its list
+case $owner:$1 in
+    nvim:* | fzf:down | fzf:up)
+        "$herdr" pane send-keys "$pane" "$key" ;;
+    *)
+        "$herdr" pane focus --direction "$1" --pane "$pane" ;;
+esac

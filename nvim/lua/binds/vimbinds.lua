@@ -85,7 +85,6 @@ vim.api.nvim_create_autocmd("VimEnter", {
                 useOsc52Clipboard()
             end
             vim.o.clipboard = "unnamedplus"
-            vim.cmd('set rtp+=/opt/homebrew/opt/fzf')
         end)
     end,
 })

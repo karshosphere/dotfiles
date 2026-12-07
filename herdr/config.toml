@@ -61,6 +61,10 @@ goto = "alt+backtick"
 previous_workspace = "prefix+shift+b"
 next_workspace = "prefix+shift+n"
 
+# prefix+g runs worktree.sh instead, which keeps checkouts in <repo>/.worktrees/
+new_worktree = ""
+remove_worktree = "prefix+alt+g"
+
 # prefix+w, then j/k through workspaces and ctrl+h/j/k/l through panes
 workspace_picker = "prefix+w"
 navigate_workspace_up = "k"
@@ -112,6 +116,14 @@ key = "prefix+alt+r"
 type = "plugin_action"
 command = "karnull.herdr-index.rename-workspace"
 description = "rename workspace"
+
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = "~/.config/herdr/worktree.sh"
+description = "open or create a worktree in <repo>/.worktrees/"
+width = "80%"
+height = "60%"
 
 
 # --# BEHAVIOUR #---------------------------------------------------------------

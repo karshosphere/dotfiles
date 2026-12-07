@@ -16,7 +16,7 @@ export XDG_CACHE_HOME
 [[ -d "$XDG_CACHE_HOME/zsh" ]] || mkdir -p "$XDG_CACHE_HOME/zsh"
 
 export FZF_DEFAULT_OPTS="-i --cycle --ansi --color=dark --layout=reverse\
-    --pointer='▶ ' --prompt='  '"
+    --pointer='▶ ' --prompt='  ' --bind=alt-j:down,alt-k:up"
 export FZF_DEFAULT_COMMAND='find . -maxdepth 1 ! -path "*git*"'
 export FZF_ALT_C_COMMAND=""
 export GPG_TTY=$TTY     # $TTY is a zsh param: no fork, unlike $(tty)

@@ -158,6 +158,10 @@ delivery = "herdr"
 [ui.sound]
 enabled = true
 
+# agents numbered as focus_agent counts them, by herdr-index, in place of workspace and tab numbers
+[ui.sidebar.agents]
+rows = [["state_icon", "$agent_workspace", "$agent_tab"], ["agent"]]
+
 
 # --# LAYOUT #------------------------------------------------------------------
 

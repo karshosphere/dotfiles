@@ -10,4 +10,5 @@ herdr/herdr-server.log*
 herdr/herdr.sock.agent
 herdr/plugins.json
 herdr/session-snapshots/
+herdr/sessions/
 herdr/session.json

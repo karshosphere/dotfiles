@@ -141,6 +141,9 @@ hide_tab_bar_when_single_tab = false
 # the tab bar stays up so its clock is always in view
 tab_bar_right = [{ type = "datetime", format = "%H:%M" }]
 
+# agents always grouped by workspace, which is also what focus_agent numbers follow
+agent_panel_sort = "spaces"
+
 # twice the stock widths
 sidebar_width = 52
 sidebar_min_width = 36

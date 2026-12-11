@@ -1,0 +1,15 @@
+[Unit]
+Description=Upgrade system packages, then refresh uplink
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=DEBIAN_FRONTEND=noninteractive
+# Waits up to 10 minutes for apt-daily or unattended-upgrades to release the lock rather than skipping the day
+ExecStart=/usr/bin/apt-get -o DPkg::Lock::Timeout=600 update
+# Keep the installed version of any config file a package wants to replace, rather than stopping to ask
+# --with-new-pkgs installs new dependencies, such as each kernel release, as apt upgrade does
+ExecStart=/usr/bin/apt-get -y -o DPkg::Lock::Timeout=600 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold --with-new-pkgs upgrade
+# Runs even when the upgrade fails; --no-block keeps a slow restart clear of the stop timeout
+ExecStopPost=/usr/bin/systemctl start --no-block uplink-refresh.service

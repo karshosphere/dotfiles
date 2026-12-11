@@ -16,17 +16,17 @@ alias ntop='sudo bandwhich'
 
 #- System Packages ---------------------------------------------------------------------------------
 
-alias pkga='sudo apt install --no-install-recommends'
-alias pkgr='sudo apt purge --autoremove'
+alias pkga='sudo apt install -y --no-install-recommends'
+alias pkgr='sudo apt purge -y --autoremove'
 alias pkgs='apt search'
 alias pkgl='apt list --installed'
 alias pkgi='apt show'
-alias pkgx='sudo apt autoremove; sudo apt autoclean'
+alias pkgx='sudo apt autoremove -y; sudo apt autoclean'
 
 alias update='
     sudo figlet "System Packages";
+    sudo apt update;
     sudo apt upgrade -y;
-    sudo apt update -y;
 
     figlet "Karnull Approved";
     pushd ~/.config/dotfiles > /dev/null && {
@@ -48,7 +48,7 @@ alias update='
     echo;
 
     figlet "System Cleanup";
-    sudo apt autoremove;
+    sudo apt autoremove -y;
     sudo apt autoclean
 '
 

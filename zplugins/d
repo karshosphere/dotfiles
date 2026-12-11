@@ -637,7 +637,7 @@ shift
 
 case $cmd in
     cd)                         cd_project "$@" ;;
-    claude)                     claude "$@" ;;
+    claude|cl)                  claude "$@" ;;
     claude-remote|cr)           claude_remote "$@" ;;
     connect|c)                  connect "$@" ;;
     exec|e)                     exec_in "$@" ;;

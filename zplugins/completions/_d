@@ -40,7 +40,7 @@ case $words[2] in
         ;;
     claude-remote|cr)
         (( CURRENT == 3 )) && { compadd -a containers; compadd -- --all; } ;;
-    claude|connect|c|logs|exec|e)
+    claude|cl|connect|c|logs|exec|e)
         (( CURRENT == 3 )) && compadd -a containers ;;
     cd)
         (( CURRENT == 3 )) && compadd -a projects ;;

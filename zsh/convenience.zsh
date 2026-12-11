@@ -70,6 +70,7 @@ alias pkgl='dpkg -l | fzf -e'
 pkgs() { apt-cache search $1 | fzf -e }
 
 alias update='
+    unset update_stopped
     sudo echo
     figlet "System Packages"
     sudo apt update -y
@@ -78,26 +79,38 @@ alias update='
     echo
 
     figlet "Repos Pull"
-	echo -e "\nDotfiles\n========"
+    echo -e "\nDotfiles\n========"
     pushd $DOTFILES > /dev/null && {
-		echo -e "Work Setup\n----------"
-        git pull
-        pushd generic > /dev/null && {
-			echo -e "\nGeneric\n-------"
+        echo -e "Work Setup\n----------"
+        git pull --autostash
+        pushd generic > /dev/null && () {
+            echo -e "\nGeneric\n-------"
+            local dirty=$(git status --porcelain --untracked-files=no)
+            [[ -n $dirty ]] && git stash push -q -m "update: generic"
             git switch main
             git pull
             git switch "chore/work-system"
-            git rebase main
+            if ! { git rebase main && { [[ -z $dirty ]] || git stash pop -q; }; }; then
+                update_stopped="generic stopped on a merge conflict, sort it out there${dirty:+; your changes are kept in the stash as \"update: generic\"}"
+            fi
             popd > /dev/null
         }
         popd > /dev/null
     }
-	echo -e "\nGists\n====="
+    echo -e "\nGists\n====="
     pushd $GISTS > /dev/null && { git pull; popd > /dev/null }
     echo
 
-    figlet "Vim Plugins"
+    figlet "Plugins"
+    echo -e "\nVim\n==="
     vim --headless +"lua vim.pack.update()" +"wq" +qa
+    echo -e "\nHerdr\n====="
+    pushd ~/.local/share/herdr-index > /dev/null && {
+        git pull
+        herdr plugin unlink karnull.herdr-index
+        herdr plugin link ~/.local/share/herdr-index
+        popd > /dev/null
+    }
     echo -e "\n"
 
     figlet "UV tools"
@@ -108,4 +121,12 @@ alias update='
     sudo apt autoremove --purge
     sudo apt clean
     sudo rm -rf /var/cache/apt/archives/partial/*(N) 2 > /dev/null
+
+    if [[ -n $update_stopped ]]; then
+        echo -e "\n$update_stopped\nherdr and the shell are not reloaded until it is sorted"
+    else
+        hupdate
+        zupdate
+    fi
+    unset update_stopped
 '

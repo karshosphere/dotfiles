@@ -151,25 +151,21 @@ coloured_state() {
     printf '%s%-*s%s' "$colour" "$width" "$label" "$RESET"
 }
 
-# The current project first, then the rest, each with its container's state
+# The current project first, then the rest; the preview shows each one's state
 project_lines() {
-    local list=$1 current states name
+    local list=$1 current
     current=$(current_project)
-    states=$(container_states)
     {
         grep -xF -- "$current" <<< "$list"
         grep -vxF -- "$current" <<< "$list"
-    } | while IFS= read -r name; do
-        [[ -n $name ]] && printf '%s\t%s\n' "$name" "$(coloured_state "$(state_of "$name" "$states")")"
-    done
+    } | grep -v '^$'
 }
 
+# A cancelled picker returns nothing and succeeds, so callers treat Esc as nothing chosen
 pick_project() {
     local list=$1
     shift
-    project_lines "$list" \
-        | pick --ansi --delimiter='\t' --tabstop=24 --preview "$(printf '%q' "$SELF") __preview {1}" "$@" \
-        | cut -f1
+    project_lines "$list" | pick --preview "$(printf '%q' "$SELF") __preview {}" "$@" || true
 }
 
 # Uses the project named on the command line when there is one, otherwise says so and opens the picker
@@ -641,7 +637,7 @@ shift
 
 case $cmd in
     cd)                         cd_project "$@" ;;
-    claude)                     claude "$@" ;;
+    claude|cl)                  claude "$@" ;;
     claude-remote|cr)           claude_remote "$@" ;;
     connect|c)                  connect "$@" ;;
     exec|e)                     exec_in "$@" ;;

@@ -51,33 +51,54 @@ alias pkgi='brew info'
 alias pkgx='brew cleanup --prune=all; mo clean; mo installer'
 
 alias update='
+    unset update_stopped;
     figlet "System Packages";
     brew upgrade;
     brew update;
 
-	echo
+    echo;
     figlet "Repos Pull";
-	echo -e "\nDotfiles\n========"
+    echo -e "\nDotfiles\n========";
     pushd $DOTFILES > /dev/null && {
-        git pull;
-        pushd generic > /dev/null && {
-			git switch main
-			git pull
-            git switch "chore/mac-updates"
-			git rebase main
-			popd > /dev/null
-		};
+        git pull --autostash;
+        pushd generic > /dev/null && () {
+            local dirty=$(git status --porcelain --untracked-files=no);
+            [[ -n $dirty ]] && git stash push -q -m "update: generic";
+            git switch main;
+            git pull;
+            git switch "chore/mac-updates";
+            if ! { git rebase main && { [[ -z $dirty ]] || git stash pop -q; }; }; then
+                update_stopped="generic stopped on a merge conflict, sort it out there${dirty:+; your changes are kept in the stash as \"update: generic\"}";
+            fi;
+            popd > /dev/null;
+        };
         popd > /dev/null;
     };
-	echo -e "\nGists\n====="
+    echo -e "\nGists\n=====";
     pushd ~/.local/gists > /dev/null && { git pull; popd > /dev/null; };
     echo;
 
-    figlet "Vim Plugins";
+    figlet "Plugins";
+    echo -e "\nVim\n===";
     $EDITOR --headless +"lua vim.pack.update()" +"wq" +qa;
+    echo -e "\nHerdr\n=====";
+    pushd ~/.local/share/herdr-index > /dev/null && {
+        git pull;
+        herdr plugin unlink karnull.herdr-index;
+        herdr plugin link ~/.local/share/herdr-index;
+        popd > /dev/null;
+    };
     echo;
 
     figlet "System Cleanup";
     brew cleanup --prune=all;
     brew autoremove;
+
+    if [[ -n $update_stopped ]]; then
+        echo -e "\n$update_stopped\nherdr and the shell are not reloaded until it is sorted";
+    else
+        hupdate;
+        zupdate;
+    fi;
+    unset update_stopped
 '

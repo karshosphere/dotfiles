@@ -116,7 +116,7 @@ _cd_complete() {
 }
 
 # A git alias runs in a child process and cannot cd, so the script prints the path instead
-gw() {
+cw() {
     local dir
     dir=$("$GISTS/git_fuzzy.sh" worktree_switch "$@") && [[ -n $dir ]] && cd -- "$dir"
 }

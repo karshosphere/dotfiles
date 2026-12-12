@@ -6,6 +6,8 @@
 ACTION=$1
 shift
 
+PROJECTS=${DEVENV_PROJECTS:-$HOME/Projects}
+
 # cd to project root if inside git repo
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     cd "$(git rev-parse --show-toplevel)"
@@ -33,12 +35,16 @@ Actions:
   connect         open shell in devcontainer
   list            list running containers, with short image hashes
   clean           remove devcontainers whose project folder is gone
+  cd              pick a folder in ~/Projects and cd into it
+  claude|cl       pick a folder in ~/Projects and run claude there
 
 Default:
   <no action>     open lazydocker
 
 Notes:
   - runs from git repo root if present
+  - cd and claude need the d shell function, as a script cannot change
+    its caller's directory
 EOF
 }
 
@@ -170,6 +176,16 @@ clean_containers() {
     docker rm -f "${stale[@]}"
 }
 
+# prints the picked folder for the d shell function, which does the cd
+pick_project() {
+    local dir
+    dir=$(find "$PROJECTS" -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\n' | sort \
+        | fzf --height=40% --border=rounded --prompt="$1 > " --preview-window=right:65% \
+            --preview "ls -A1 --color=always --group-directories-first $(printf '%q' "$PROJECTS")/{}") \
+        || return 0
+    echo "$PROJECTS/$dir"
+}
+
 exec_in_container() {
     local flags=(-i)
     [ -t 0 ] && [ -t 1 ] && flags+=(-t)
@@ -229,6 +245,10 @@ case "$ACTION" in
 
     clean)
         clean_containers
+        ;;
+
+    cd|claude|cl)
+        pick_project "$ACTION"
         ;;
 
     --help|-h|help)

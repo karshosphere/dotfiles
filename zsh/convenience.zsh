@@ -26,7 +26,26 @@ alias usbipd='powershell.exe usbipd'
 nrfconnect() { /opt/nrf-destop/nrfconnect --no-sandbox >/dev/null 2>&1 & disown %+; }
 alias killnrfconnect='pkill -9 -f "/opt/nrf-desktop/nrfconnect" >/dev/null 2>&1 || true'
 
-alias d=$DOTFILES/zplugins/devenv.sh
+# a function rather than an alias, so cd and claude can move this shell
+d() {
+    local dir
+    case $1 in
+        cd)
+            dir=$("$DOTFILES/zplugins/devenv.sh" cd) || return
+            [[ -z $dir ]] || cd "$dir"
+            ;;
+        cl|claude)
+            dir=$("$DOTFILES/zplugins/devenv.sh" claude) || return
+            [[ -n $dir ]] || return 0
+            shift
+            # popd whatever claude exits with, so a crash still lands back here
+            pushd "$dir" > /dev/null && { claude "$@"; popd > /dev/null }
+            ;;
+        *)
+            "$DOTFILES/zplugins/devenv.sh" "$@"
+            ;;
+    esac
+}
 fpath+=("$DOTFILES/zplugins/completions")   # before compinit, which init.zsh runs later
 
 # herdr only takes an agent's name once it has seen the agent start, so this retries

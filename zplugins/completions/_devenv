@@ -1,4 +1,4 @@
-#compdef devenv.sh
+#compdef devenv.sh d
 
 local -a actions=(
     'up:start the devcontainer, or create one from the project image'
@@ -10,6 +10,8 @@ local -a actions=(
     'connect:open a shell in the devcontainer'
     'list:list running containers'
     'clean:remove devcontainers whose project folder is gone'
+    'cd:pick a folder in ~/Projects and cd into it'
+    'claude:pick a folder in ~/Projects and run claude there'
     'help:show the help'
 )
 

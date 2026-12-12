@@ -35,6 +35,7 @@ Actions:
   connect         open shell in devcontainer
   list            list running containers, with short image hashes
   clean           remove devcontainers whose project folder is gone
+  prune           remove unused networks, volumes, build cache and images
   cd              pick a folder in ~/Projects and cd into it
   claude|cl       pick a folder in ~/Projects and run claude there
 
@@ -176,6 +177,17 @@ clean_containers() {
     docker rm -f "${stale[@]}"
 }
 
+# images are kept while any container, running or stopped, was made from them
+prune_docker() {
+    local answer
+    read -r -p "Remove unused networks, volumes, build cache and images? [y/N] " answer
+    [[ "$answer" == [yY]* ]] || return 1
+    docker network prune -f &&
+        docker volume prune -f &&
+        docker builder prune -f &&
+        docker image prune -a -f
+}
+
 # prints the picked folder for the d shell function, which does the cd
 pick_project() {
     local dir
@@ -245,6 +257,10 @@ case "$ACTION" in
 
     clean)
         clean_containers
+        ;;
+
+    prune)
+        prune_docker
         ;;
 
     cd|claude|cl)

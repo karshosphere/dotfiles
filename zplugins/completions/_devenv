@@ -10,6 +10,7 @@ local -a actions=(
     'connect:open a shell in the devcontainer'
     'list:list running containers'
     'clean:remove devcontainers whose project folder is gone'
+    'prune:remove unused networks, volumes, build cache and images'
     'cd:pick a folder in ~/Projects and cd into it'
     'claude:pick a folder in ~/Projects and run claude there'
     'help:show the help'

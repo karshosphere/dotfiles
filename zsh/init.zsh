@@ -76,6 +76,7 @@ zsh-defer -dmp -t 0 -c '
     zstyle ":completion:*" cache-path "$XDG_CACHE_HOME/zsh/zcompcache"
 
     compinit_cached
+    compdef _cd_complete cd
 
     # Fetch when not in Herdr
     [[ -z "$HERDR_ENV" && -r "$DOTFILES/fetch.sh" ]] && bash "$DOTFILES/fetch.sh"

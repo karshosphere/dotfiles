@@ -7,7 +7,7 @@ setopt interactive_comments # allow # comments when typing interactively
 setopt complete_in_word     # complete from where the cursor is, not the end
 setopt always_to_end        # ...then move the cursor to the end of the word
 setopt no_beep              # quiet
-setopt auto_pushd pushd_ignore_dups pushd_silent # cd feeds the pushd stack
+setopt pushd_ignore_dups pushd_silent # cd keeps its own stack in navigations.zsh
 
 # Treat / . _ - as word separators, so Alt+Backspace eats one path segment
 # instead of the whole path.

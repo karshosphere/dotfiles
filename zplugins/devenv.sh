@@ -6,6 +6,8 @@
 ACTION=$1
 shift
 
+PROJECTS=${DEVENV_PROJECTS:-$HOME/Projects}
+
 # cd to project root if inside git repo
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     cd "$(git rev-parse --show-toplevel)"
@@ -33,12 +35,17 @@ Actions:
   connect         open shell in devcontainer
   list            list running containers, with short image hashes
   clean           remove devcontainers whose project folder is gone
+  prune           remove unused networks, volumes, build cache and images
+  cd              pick a folder in ~/Projects and cd into it
+  claude|cl       pick a folder in ~/Projects and run claude there
 
 Default:
   <no action>     open lazydocker
 
 Notes:
   - runs from git repo root if present
+  - cd and claude need the d shell function, as a script cannot change
+    its caller's directory
 EOF
 }
 
@@ -170,6 +177,27 @@ clean_containers() {
     docker rm -f "${stale[@]}"
 }
 
+# images are kept while any container, running or stopped, was made from them
+prune_docker() {
+    local answer
+    read -r -p "Remove unused networks, volumes, build cache and images? [y/N] " answer
+    [[ "$answer" == [yY]* ]] || return 1
+    docker network prune -f &&
+        docker volume prune -f &&
+        docker builder prune -f &&
+        docker image prune -a -f
+}
+
+# prints the picked folder for the d shell function, which does the cd
+pick_project() {
+    local dir
+    dir=$(find "$PROJECTS" -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\n' | sort \
+        | fzf --height=40% --border=rounded --prompt="$1 > " --preview-window=right:65% \
+            --preview "ls -A1 --color=always --group-directories-first $(printf '%q' "$PROJECTS")/{}") \
+        || return 0
+    echo "$PROJECTS/$dir"
+}
+
 exec_in_container() {
     local flags=(-i)
     [ -t 0 ] && [ -t 1 ] && flags+=(-t)
@@ -229,6 +257,14 @@ case "$ACTION" in
 
     clean)
         clean_containers
+        ;;
+
+    prune)
+        prune_docker
+        ;;
+
+    cd|claude|cl)
+        pick_project "$ACTION"
         ;;
 
     --help|-h|help)

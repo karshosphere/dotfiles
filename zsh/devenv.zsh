@@ -24,8 +24,14 @@ alias vic='vi ./src c h'
 alias figlet='figlet -w $(tput cols)'
 alias c='clear -x'
 
-alias g=git
-alias G='git status -s --show-stash --ignore-submodule 2> /dev/null'
+# bare g is the short status, anything after it goes to git
+g() {
+    if (( $# )); then
+        git "$@"
+    else
+        git status -s --show-stash --ignore-submodule 2> /dev/null
+    fi
+}
 
 alias pins='
     pushd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)/main/include" > /dev/null 2>&1;

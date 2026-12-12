@@ -77,6 +77,7 @@ zsh-defer -dmp -t 0 -c '
 
     compinit_cached
     compdef _cd_complete cd
+    compdef g=git
 
     # Fetch when not in Herdr
     [[ -z "$HERDR_ENV" && -r "$DOTFILES/fetch.sh" ]] && bash "$DOTFILES/fetch.sh"

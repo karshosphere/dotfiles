@@ -124,6 +124,13 @@ type = "plugin_action"
 command = "nathan-poncet.herdr-fingers.start"
 description = "copy with hints"
 
+# the focused agent's session as a live graph; same key or q closes it
+[[keys.command]]
+key = "prefix+~"
+type = "plugin_action"
+command = "furkankly.zoetrope.open"
+description = "session graph"
+
 [[keys.command]]
 key = "prefix+g"
 type = "popup"

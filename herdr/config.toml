@@ -117,6 +117,13 @@ type = "plugin_action"
 command = "karnull.herdr-index.rename-workspace"
 description = "rename workspace"
 
+# every path, URL, SHA and number on screen gets a hint; type it to copy
+[[keys.command]]
+key = "prefix+f"
+type = "plugin_action"
+command = "nathan-poncet.herdr-fingers.start"
+description = "copy with hints"
+
 [[keys.command]]
 key = "prefix+g"
 type = "popup"

@@ -1,0 +1,7 @@
+# herdr-fingers, only what differs from the defaults
+# defaults: https://github.com/nathan-poncet/herdr-fingers/blob/main/examples/config.toml
+
+# ticket codes: three or four capitals, a dash and four digits, as in ABCD-1234
+[[patterns]]
+name = "ticket"
+regex = '\b[A-Z]{3,4}-[0-9]{4}\b'

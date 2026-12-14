@@ -72,7 +72,7 @@ alias update='
         popd > /dev/null;
     };
     echo -e "\nGists\n=====";
-    pushd ~/.local/gists > /dev/null && { git pull; popd > /dev/null; };
+    pushd $GISTS > /dev/null && { git pull; popd > /dev/null; };
     echo;
 
     figlet "Plugins";

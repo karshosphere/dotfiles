@@ -11,6 +11,7 @@
 # System specific configs
 export DOTFILES="${${(%):-%N}:A:h:h}"   # path for system configs
 export EDITOR=nvim                      # default text editor
+export GISTS="$HOME/.local/gists"       # path for gist scripts
 export HOMEBREW_NO_ENV_HINTS=1          # Disable brew hints
 export HOMEBREW_NO_ASK=1                # Disable brew hints
 export GOPATH="$HOME/.local/share/go"   # Save path for go packages

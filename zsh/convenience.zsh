@@ -139,7 +139,6 @@ alias update='
     figlet "System Cleanup"
     sudo apt autoremove --purge
     sudo apt clean
-    sudo rm -rf /var/cache/apt/archives/partial/*(N) 2 > /dev/null
 
     if [[ -n $update_stopped ]]; then
         echo -e "\n$update_stopped\nherdr and the shell are not reloaded until it is sorted"

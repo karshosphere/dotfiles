@@ -18,18 +18,16 @@ alias systemctl="brew services"
 # mise actions (local development)
 eval "$(mise activate zsh)"
 
-# Open files with set default application
+# Open files with set default application; cancelling the picker opens the folder
 of() {
-    local dir="${1:-.}" file
+    local dir="${1:-.}"
 
-    file=$(
+    open "$dir/$(
         find "$dir/" -maxdepth 1 -type f | \
             grep -o -E "[^/]*$" | \
             sort | \
             fzf --height=40% --border=rounded
-    ) || return
-
-    open "$dir/$file"
+    )"
 }
 
 # Fixed Path

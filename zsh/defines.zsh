@@ -53,4 +53,4 @@ alias diff='diff --color='always''
 alias x=exit
 alias up='cd ..'
 alias weather='clear; curl wttr.in/melbourne'
-alias path="echo $PATH | tr ':' '\n'"
+alias path='echo $PATH | tr ":" "\n"'

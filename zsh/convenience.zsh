@@ -23,7 +23,7 @@ alias usbipd='powershell.exe usbipd'
 #- Local Development -------------------------------------------------------------------------------
 
 # NRF utils
-nrfconnect() { /opt/nrf-destop/nrfconnect --no-sandbox >/dev/null 2>&1 & disown %+; }
+nrfconnect() { /opt/nrf-desktop/nrfconnect --no-sandbox >/dev/null 2>&1 & disown %+; }
 alias killnrfconnect='pkill -9 -f "/opt/nrf-desktop/nrfconnect" >/dev/null 2>&1 || true'
 
 # a function rather than an alias, so cd and claude can move this shell

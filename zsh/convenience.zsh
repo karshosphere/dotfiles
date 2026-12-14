@@ -32,7 +32,7 @@ of() {
 
 # Fixed Path
 i() { bat -n ~/Projects/.Info/$1 }
-alias vols="gt /Volumes/"
+alias vols="cd /Volumes/*"
 
 # Keyboard Remaps
 fixkeyboard() {

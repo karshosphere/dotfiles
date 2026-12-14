@@ -66,5 +66,6 @@ gedit() {
             --preview-window=down:70%:wrap \
             --preview='printf "\033[1;36m%s\033[0m\n\n" "{2}" && bat --color=always --number {2}' |
         cut -f2 |
-        xargs -r "$EDITOR"
+        tr '\n' '\0' |
+        xargs -0 -r "$EDITOR"
 }

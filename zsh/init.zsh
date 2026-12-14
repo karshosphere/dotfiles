@@ -38,7 +38,8 @@ zsh-defer -dmp source "$DOTFILES/zsh/management.zsh"   # manage config files
 zsh-defer -dmp source "$DOTFILES/zsh/convenience.zsh"  # aliases & keybinds
 zsh-defer -dmp source "$DOTFILES/zsh/devenv.zsh"       # development shortcuts
 zsh-defer -dmp source "$DOTFILES/zsh/projects.zsh"     # pinit, pupdate, bench
-zsh-defer -dmp source "$DOTFILES/zsh/hacks.zsh"        # :)
+[[ -r "$DOTFILES/zsh/hacks.zsh" ]] &&
+    zsh-defer -dmp source "$DOTFILES/zsh/hacks.zsh"    # machine-local, may be absent
 
 # -d is the only way to place the dump file. A bare path argument ends
 # compinit option parsing and is dropped, so the dump would land in ~/.zcompdump.

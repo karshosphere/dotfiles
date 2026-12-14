@@ -10,7 +10,6 @@ alias treg='eza -T --group-directories-first --icons=always --git-ignore -L'
 
 # Easier Calls
 alias cat='bat -pp'
-alias cp=ditto
 alias htop=btop
 alias ntop='sudo bandwhich'
 alias systemctl="brew services"
@@ -21,19 +20,21 @@ eval "$(mise activate zsh)"
 
 # Open files with set default application
 of() {
-    dir="${1:-.}"
+    local dir="${1:-.}" file
 
-    open "$dir/$(
+    file=$(
         find "$dir/" -maxdepth 1 -type f | \
             grep -o -E "[^/]*$" | \
             sort | \
             fzf --height=40% --border=rounded
-    )"
+    ) || return
+
+    open "$dir/$file"
 }
 
 # Fixed Path
 i() { bat -n ~/Projects/.Info/$1 }
-alias vols="gt /Volumes/"
+alias vols="cd /Volumes/*"
 
 # Keyboard Remaps
 fixkeyboard() {
@@ -53,8 +54,8 @@ alias pkgx='brew cleanup --prune=all; mo clean; mo installer'
 alias update='
     unset update_stopped;
     figlet "System Packages";
-    brew upgrade;
     brew update;
+    brew upgrade;
 
     echo;
     figlet "Repos Pull";
@@ -64,18 +65,16 @@ alias update='
         pushd generic > /dev/null && () {
             local dirty=$(git status --porcelain --untracked-files=no);
             [[ -n $dirty ]] && git stash push -q -m "update: generic";
-            git switch main;
-            git pull;
-            git switch "chore/mac-updates";
-            if ! { git rebase main && { [[ -z $dirty ]] || git stash pop -q; }; }; then
-                update_stopped="generic stopped on a merge conflict, sort it out there${dirty:+; your changes are kept in the stash as \"update: generic\"}";
+            if ! { git switch main && git pull && git switch "chore/mac-updates" &&
+                    git rebase main && { [[ -z $dirty ]] || git stash pop -q; }; }; then
+                update_stopped="generic stopped before it was up to date, sort it out there${dirty:+; your changes are kept in the stash as \"update: generic\"}";
             fi;
             popd > /dev/null;
         };
         popd > /dev/null;
     };
     echo -e "\nGists\n=====";
-    pushd ~/.local/gists > /dev/null && { git pull; popd > /dev/null; };
+    pushd $GISTS > /dev/null && { git pull; popd > /dev/null; };
     echo;
 
     figlet "Plugins";

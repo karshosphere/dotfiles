@@ -94,7 +94,7 @@ alias update='
     figlet "System Packages"
     sudo apt update -y
     sudo apt upgrade -y
-    sudo apt --fix-broken install -y > /dev/null 2>&1
+    sudo apt --fix-broken install -y > /dev/null
     echo
 
     figlet "Repos Pull"

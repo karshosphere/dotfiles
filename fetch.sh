@@ -9,9 +9,9 @@ PACKAGES=$(dpkg -l | wc -l)
 
 # Uptime
 if [ $(uptime -p | wc -w) == '3' ]; then
-	UPTIME=$(uptime -p | awk '{print $2,"mins"}')
+    UPTIME=$(uptime -p | awk '{print $2,"mins"}')
 else
-	UPTIME=$(uptime -p | awk '{printf "%d:%02d\n", $2, $4}')
+    UPTIME=$(uptime -p | awk '{printf "%d:%02d\n", $2, $4}')
 fi
 
 echo ""

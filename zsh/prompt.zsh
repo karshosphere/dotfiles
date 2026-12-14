@@ -1,4 +1,3 @@
-
 #- Prompt---------------------------------------------------------------------------------------
 #- custom minimal shell prompt------------------------------------------------------------------
 
@@ -86,7 +85,6 @@ precmd() {
     (( behind )) && sync+="⇣$behind"
     (( $#sync )) && parts_joined="%F{13}(${(j: :)sync})%F{2} ${parts_joined}"
 
-	PROMPT=$'\n'"%B${PROMPT_ICON} %F{10}${project}%b${rel} %F{7}on %F{2} %F{11}%B${branch}%b \
+    PROMPT=$'\n'"%B${PROMPT_ICON} %F{10}${project}%b${rel} %F{7}on %F{2} %F{11}%B${branch}%b \
 %F{2}${parts_joined}"$'\n%F{9}'"$prompeter"' %f'
 }
-

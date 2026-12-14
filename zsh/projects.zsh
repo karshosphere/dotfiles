@@ -1,4 +1,3 @@
-
 #- DEVELOPMENT -----------------------------------------------------------------
 #- shortcuts for common dev actions --------------------------------------------
 
@@ -118,4 +117,3 @@ benchcl() {
     echo "Clearing benches"
     rm -rf "$BENCHES"/bench* >/dev/null 2>&1
 }
-

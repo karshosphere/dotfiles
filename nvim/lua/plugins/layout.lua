@@ -136,4 +136,3 @@ require("noice").setup({
         },
     } },
 })
-

@@ -143,10 +143,10 @@ vi() {
             CONDITIONS=("${CONDITIONS[@]:0:-1}")
         fi
 
-        # base find arguments (regular files only)
+        # base find arguments; BSD find takes one type per -type
         FIND_ARGS=(
             -maxdepth 1
-            -type f,l
+            \( -type f -o -type l \)
             \( -size 0 -o -exec grep -Iq . {} \; \)
         )
 

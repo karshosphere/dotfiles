@@ -18,7 +18,7 @@ alias cp='cp -r'
 alias htop=btop
 alias pse=powershell.exe
 alias usbipd='powershell.exe usbipd'
- 
+
 
 #- Local Development -------------------------------------------------------------------------------
 

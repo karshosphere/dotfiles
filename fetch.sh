@@ -20,4 +20,3 @@ echo -e "\e[37m╚═╦═╗╠═╩═╩╗╔═╦═╗ \e[32m Uptime
 echo -e "\e[37m░░║▒╠╣▒▒▒▒╠╣▒║▒║ \e[33m Packages....: \e[1;33m$PACKAGES"
 echo -e "\e[37m╔═╩═╝╠═╦═╦╝╚═╩═╝ \e[34m Disk........: \e[1;34m$STORAGE"
 echo -e "\e[37m░░╔══╝░╚═╚════╗  \e[35m Memory......: \e[1;35m$MEMORY"
-

@@ -1,4 +1,3 @@
-
 # .gitignore
 
 .DS_Store
@@ -8,4 +7,3 @@ generic/
 main/
 sys/
 x/
-

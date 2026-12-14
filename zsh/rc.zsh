@@ -26,4 +26,3 @@ fi
 
 # Initialise the system
 source "$DOTFILES/zsh/init.zsh"
-

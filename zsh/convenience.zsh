@@ -10,7 +10,6 @@ alias treg='eza -T --group-directories-first --icons=always --git-ignore -L'
 
 # Easier Calls
 alias cat='bat -pp'
-alias cp=ditto
 alias htop=btop
 alias ntop='sudo bandwhich'
 alias systemctl="brew services"

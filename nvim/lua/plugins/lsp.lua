@@ -34,58 +34,44 @@ end)
 --# Global LSP Config #--------------------------------------------------------
 
 -- Resolve an LSP binary through `mise` (https://mise.jdx.dev), scoped to the
--- server's root_dir. Requires the tool to be activated in-project, e.g.
--- `mise use gopls`. Errors out if it isn't.
-local function mise_cmd(tool, extra_args)
-    return function(dispatchers, config)
-        local root_dir = config.root_dir or vim.fn.getcwd()
+-- server's root. A server only starts where the tool is activated in-project,
+-- e.g. `mise use gopls`, so stray files elsewhere stay quiet.
+local function mise_which(tool, dir)
+    local result = vim.system(
+        { 'mise', 'which', tool, '-C', dir },
+        { text = true }
+    ):wait()
 
-        local result = vim.system(
-            { 'mise', 'which', tool, '-C', root_dir },
-            { text = true }
-        ):wait()
-
-        if result.code ~= 0 then
-            error(string.format(
-                'mise: `%s` not active in %s (run `mise use %s`)\n%s',
-                tool, root_dir, tool, vim.trim(result.stderr or '')
-            ))
-        end
-
-        local cmd = { vim.trim(result.stdout) }
-        vim.list_extend(cmd, extra_args or {})
-
-        return vim.lsp.rpc.start(cmd, dispatchers, { cwd = root_dir })
-    end
+    return result.code == 0 and vim.trim(result.stdout) or nil
 end
 
-vim.lsp.config('*', {
-    root_markers = { '.git' },
-})
+local function mise_server(tool, filetypes, markers, extra_args)
+    return {
+        filetypes = filetypes,
 
--- C/C++ LSP (clangd)
-vim.lsp.config('clangd', {
-    cmd = mise_cmd('clangd', { '--background-index' }),
-    filetypes = { 'c', 'cpp' },
-    root_markers = { 'Makefile', '.git' },
-})
-vim.lsp.enable('clangd')
+        root_dir = function(bufnr, on_dir)
+            local root = vim.fs.root(bufnr, markers)
+                or vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
 
--- Go LSP (gopls)
-vim.lsp.config('gopls', {
-    cmd = mise_cmd('gopls'),
-    filetypes = { 'go' },
-    root_markers = { 'go.mod', '.git' },
-})
-vim.lsp.enable('gopls')
+            if mise_which(tool, root) then
+                on_dir(root)
+            end
+        end,
 
--- Python LSP (pylsp)
-vim.lsp.config('pylsp', {
-    cmd = mise_cmd('pylsp'),
-    filetypes = { 'python' },
-    root_markers = { 'pyproject.toml', '.git' },
-})
-vim.lsp.enable('pylsp')
+        cmd = function(dispatchers, config)
+            local cmd = { mise_which(tool, config.root_dir) }
+            vim.list_extend(cmd, extra_args or {})
+
+            return vim.lsp.rpc.start(cmd, dispatchers, { cwd = config.root_dir })
+        end,
+    }
+end
+
+vim.lsp.config('clangd', mise_server('clangd', { 'c', 'cpp' }, { 'Makefile', '.git' }, { '--background-index' }))
+vim.lsp.config('gopls', mise_server('gopls', { 'go' }, { 'go.mod', '.git' }))
+vim.lsp.config('pylsp', mise_server('pylsp', { 'python' }, { 'pyproject.toml', '.git' }))
+
+vim.lsp.enable({ 'clangd', 'gopls', 'pylsp' })
 
 
 --# Multiline Errors #---------------------------------------------------------

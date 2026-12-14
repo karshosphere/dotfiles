@@ -253,7 +253,8 @@ case "$ACTION" in
 
     connect)
         get_container_name CONTAINER
-        docker exec -ti -w "/workspaces/${PWD##*/}" "$CONTAINER-devcontainer" bash
+        docker exec -ti -w "/workspaces/${PWD##*/}" "$CONTAINER-devcontainer" \
+            sh -c 'command -v bash > /dev/null && exec bash || exec sh'
         ;;
 
     list|ls)

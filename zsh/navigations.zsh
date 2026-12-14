@@ -139,9 +139,9 @@ dirs() {
     for i in {1..$#_cd_dirs}; do
         dist=$(( i - _cd_pos ))
         if (( i == _cd_pos )); then
-            print -r -- "${blue}0  ${(D)_cd_dirs[i]}${reset}"
+            print -r -- "${blue}0  ${(Q)${(D)_cd_dirs[i]}}${reset}"
         else
-            print -r -- "${dist#-}  ${(D)_cd_dirs[i]}"
+            print -r -- "${dist#-}  ${(Q)${(D)_cd_dirs[i]}}"
         fi
     done
 }
@@ -158,7 +158,7 @@ _cd_complete() {
     for i in {1..$#_cd_dirs}; do
         dist=$(( i - _cd_pos ))
         dist=${dist#-}
-        line="$dist  ${(D)_cd_dirs[i]}"
+        line="$dist  ${(Q)${(D)_cd_dirs[i]}}"
         if (( i == _cd_pos )); then
             line="%F{blue}${line//\%/%%}%f"
         elif [[ $sign == - && i -gt _cd_pos || $sign == + && i -lt _cd_pos ]]; then

@@ -17,4 +17,3 @@ export GISTS="$HOME/.local/gists"       # path for gist scripts
 
 # Initialise the system
 source "$DOTFILES/zsh/init.zsh"
-

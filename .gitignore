@@ -12,3 +12,7 @@ herdr/plugins.json
 herdr/session-snapshots/
 herdr/sessions/
 herdr/session.json
+
+# of what herdr keeps under plugins/, only the plugin configs are tracked
+herdr/plugins/*
+!herdr/plugins/config/

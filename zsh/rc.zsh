@@ -13,8 +13,9 @@ export DOTFILES="${${(%):-%N}:A:h:h}"   # path for system configs
 export EDITOR=nvim
 export GISTS="$HOME/.local/gists"       # path for gist scripts
 
-[[ $PATH != *"$HOME/.local/bin" ]] && PATH="${PATH%:}:"$HOME/.local/bin""
+# `typeset -U` keeps PATH deduplicated, so re-sourcing .zshrc is harmless
+typeset -U path
+path=("$HOME/.local/bin" $path)
 
 # Initialise the system
 source "$DOTFILES/zsh/init.zsh"
-

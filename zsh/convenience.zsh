@@ -1,5 +1,5 @@
 #- CONVENIENCE -------------------------------------------------------------------------------------
-#- configs specific to macos -----------------------------------------------------------------------
+#- configs specific to the cloud -------------------------------------------------------------------
 
 # List Files
 alias l='eza -lag --color=always --group-directories-first --icons=always'
@@ -17,7 +17,7 @@ alias ntop='sudo bandwhich'
 #- System Packages ---------------------------------------------------------------------------------
 
 alias pkga='sudo apt install -y --no-install-recommends'
-alias pkgr='sudo apt purge -y --autoremove'
+alias pkgr='sudo apt purge --autoremove'
 alias pkgs='apt search'
 alias pkgl='apt list --installed'
 alias pkgi='apt show'
@@ -25,22 +25,21 @@ alias pkgx='sudo apt autoremove -y; sudo apt autoclean'
 
 alias update='
     unset update_stopped;
-    sudo figlet "System Packages";
+    sudo -v;
+    figlet "System Packages";
     sudo apt update;
     sudo apt upgrade -y;
 
     figlet "Karnull Approved";
     echo -e "\nDotfiles\n========";
-    pushd ~/.config/dotfiles > /dev/null && {
+    pushd $DOTFILES > /dev/null && {
         git pull --autostash;
         pushd generic > /dev/null && () {
             local dirty=$(git status --porcelain --untracked-files=no);
             [[ -n $dirty ]] && git stash push -q -m "update: generic";
-            git switch main;
-            git pull;
-            git switch "chore/cloud-updates";
-            if ! { git rebase main && { [[ -z $dirty ]] || git stash pop -q; }; }; then
-                update_stopped="generic stopped on a merge conflict, sort it out there${dirty:+; your changes are kept in the stash as \"update: generic\"}";
+            if ! { git switch main && git pull && git switch "chore/cloud-updates" &&
+                    git rebase main && { [[ -z $dirty ]] || git stash pop -q; }; }; then
+                update_stopped="generic stopped before it was up to date, sort it out there${dirty:+; your changes are kept in the stash as \"update: generic\"}";
             fi;
             popd > /dev/null;
         };
@@ -49,7 +48,7 @@ alias update='
     echo -e "\nGists\n=====";
     pushd $GISTS > /dev/null && { git pull; popd > /dev/null; };
     echo -e "\nUplink\n======";
-    pushd ~/Services/uplink > /dev/null && { git pull; make restart; popd > /dev/null; };
+    pushd ~/Services/uplink > /dev/null && { git pull && make restart; popd > /dev/null; };
     echo -e "\nAgent-Base\n==========";
     pushd ~/Services/agent-base > /dev/null && { git pull; popd > /dev/null; };
     echo;

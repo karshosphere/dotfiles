@@ -39,15 +39,13 @@ pinit() {
 PLAYGROUND="$HOME/.local/Playground"
 
 
-# Create Playground if it doesn't exit
-[[ ! -d $PLAYGROUND ]] && {
-    mkdir -p $PLAYGROUND
-    pushd $PLAYGROUND 2>/dev/null
+# Clone a bench template into the Playground the first time it is needed
+bench_template() {
+    local template="$PLAYGROUND/template-$1"
+    [[ -d "$template" ]] && return
 
-    git clone git@github.com:karnull/template-python.git
-    git clone git@github.com:karnull/template-generic.git
-
-    popd 2>/dev/null
+    mkdir -p "$PLAYGROUND" || return 1
+    git clone "git@github.com:karnull/template-$1.git" "$template"
 }
 
 
@@ -57,7 +55,7 @@ bench() {
     if [[ "$1" == "." ]]; then
         shift
     else
-        cd "$PLAYGROUND" || return
+        mkdir -p "$PLAYGROUND" && cd "$PLAYGROUND" || return
     fi
 
     # Numeric argument → jump to existing bench
@@ -85,16 +83,14 @@ bench() {
     local next=$((highest + 1))
 
     if [[ -n "$1" ]]; then
+        local template
         case "$1" in
-            py|python)
-                template_link="$PLAYGROUND/template-python"
-                ;;
-            *)
-                template_link="$PLAYGROUND/template-generic"
-                ;;
+            py|python) template=python ;;
+            *)         template=generic ;;
         esac
 
-        copier copy "$template_link" "./bench$next" --trust
+        bench_template "$template" || return
+        copier copy "$PLAYGROUND/template-$template" "./bench$next" --trust || return
     else
         mkdir "./bench$next"
     fi

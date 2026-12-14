@@ -51,7 +51,10 @@ vim.api.nvim_create_autocmd('CmdUndefined', {
 --# Keybinds #------------------------------------------------------------------
 
 Map('ni', '<leader>h',  ':Ifdef current<CR>') -- surrounding defines
-Map('n', '<leader>u',  ':UndotreeToggle<CR>') -- undo tree
+Map('n', '<leader>u', function() -- undo tree, built in since 0.12
+    vim.cmd.packadd('nvim.undotree')
+    vim.cmd.Undotree()
+end)
 
 
 --# Better Comments #-----------------------------------------------------------

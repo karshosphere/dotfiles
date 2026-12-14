@@ -55,8 +55,11 @@ Retired, but kept for reference:
 
 ## Install
 
-The installer is a shell script kept outside this repository:
+The installer is a shell script kept outside this repository. Download it and
+read it before running it:
 
 ```bash
-wget -O - https://karsh.page/terminal | sh
+wget -O terminal.sh https://karsh.page/terminal
+less terminal.sh
+sh terminal.sh
 ```

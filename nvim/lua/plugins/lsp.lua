@@ -58,11 +58,15 @@ local function docker_cmd(server)
         local root = config.root_dir or vim.fn.getcwd()
         local name = vim.fs.basename(vim.fn.getcwd()) .. '-devcontainer'
 
-        local probe = vim.system({
-            'docker', 'container', 'inspect', '-f', '{{.State.Running}}', name,
-        }, { text = true }):wait()
+        local running = false
+        if vim.fn.executable('docker') == 1 then
+            local probe = vim.system({
+                'docker', 'container', 'inspect', '-f', '{{.State.Running}}', name,
+            }, { text = true }):wait()
+            running = vim.trim(probe.stdout or '') == 'true'
+        end
 
-        local cmd = vim.trim(probe.stdout) == 'true'
+        local cmd = running
             and { 'docker', 'exec', '-i', '-w', root, name, server }
             or { server }
 

@@ -1,10 +1,15 @@
 #- DEVELOPMENT -----------------------------------------------------------------
 #- shortcuts for common dev actions --------------------------------------------
 
-#- Priect Management -----------------------------------------------------------
+#- Project Management ----------------------------------------------------------
 
 # Create new project
 pinit() {
+    if (( $# < 2 )); then
+        echo "usage: pinit <language> <project name>" >&2
+        return 1
+    fi
+
     local language="$1"
     shift
 
@@ -20,7 +25,7 @@ pinit() {
             ;;
     esac
 
-    copier copy "$template_link" "./$project_name" --trust
+    copier copy "$template_link" "./$project_name" --trust || return
 
     local camel="${${(C)project_name}// /}"
     mv "./$project_name" "./$camel"
@@ -34,15 +39,13 @@ pinit() {
 PLAYGROUND="$HOME/.local/Playground"
 
 
-# Create Playground if it doesn't exit
-[[ ! -d $PLAYGROUND ]] && {
-    mkdir -p $PLAYGROUND
-    pushd $PLAYGROUND 2>/dev/null
+# Clone a bench template into the Playground the first time it is needed
+bench_template() {
+    local template="$PLAYGROUND/template-$1"
+    [[ -d "$template" ]] && return
 
-    git clone git@github.com:karnull/template-python.git
-    git clone git@github.com:karnull/template-generic.git
-
-    popd 2>/dev/null
+    mkdir -p "$PLAYGROUND" || return 1
+    git clone "git@github.com:karnull/template-$1.git" "$template"
 }
 
 
@@ -52,7 +55,7 @@ bench() {
     if [[ "$1" == "." ]]; then
         shift
     else
-        cd "$PLAYGROUND" || return
+        mkdir -p "$PLAYGROUND" && cd "$PLAYGROUND" || return
     fi
 
     # Numeric argument → jump to existing bench
@@ -80,16 +83,14 @@ bench() {
     local next=$((highest + 1))
 
     if [[ -n "$1" ]]; then
+        local template
         case "$1" in
-            py|python)
-                template_link="$PLAYGROUND/template-python"
-                ;;
-            *)
-                template_link="$PLAYGROUND/template-generic"
-                ;;
+            py|python) template=python ;;
+            *)         template=generic ;;
         esac
 
-        copier copy "$template_link" "./bench$next" --trust
+        bench_template "$template" || return
+        copier copy "$PLAYGROUND/template-$template" "./bench$next" --trust || return
     else
         mkdir "./bench$next"
     fi
@@ -100,20 +101,22 @@ bench() {
 
 # Clear all bench directories
 benchcl() {
-    setopt localoptions rm_star_silent   # localoptions: do not leak to the shell
-
-    local cwd
-    cwd="$(pwd)"
-
     local BENCHES
     if [[ "$1" == "." ]]; then
-        BENCHES="."
+        BENCHES="$PWD"
     else
         BENCHES="$PLAYGROUND"
     fi
 
-    [[ "$cwd" == "$BENCHES"* ]] && cd ~
+    local -a benches=( "$BENCHES"/bench<->(N/) )
+    if (( ! $#benches )); then
+        echo "No benches to clear"
+        return
+    fi
 
-    echo "Clearing benches"
-    rm -rf "$BENCHES"/bench* >/dev/null 2>&1
+    [[ "$PWD/" == "$BENCHES"/bench<->/* ]] && cd ~
+
+    echo "Clearing benches:"
+    printf '  %s\n' "${benches[@]}"
+    rm -rf -- "${benches[@]}"
 }

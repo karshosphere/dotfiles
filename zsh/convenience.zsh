@@ -25,7 +25,8 @@ alias pkgx='sudo apt autoremove -y; sudo apt autoclean'
 
 alias update='
     unset update_stopped;
-    sudo figlet "System Packages";
+    sudo -v;
+    figlet "System Packages";
     sudo apt update;
     sudo apt upgrade -y;
 

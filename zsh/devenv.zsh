@@ -40,21 +40,21 @@ alias pins='
 '
 
 cupdate() {
-	local answers_file
-	answers_file=$(find . -type f -iname ".copier-*-answers.yml" | fzf)
-	if [[ -z $answers_file ]]; then
-		echo "No answers file selected."
-		return 1
-	fi
+    local answers_file
+    answers_file=$(find . -type f -iname ".copier-*-answers.yml" | fzf)
+    if [[ -z $answers_file ]]; then
+        echo "No answers file selected."
+        return 1
+    fi
 
-	dir=$(dirname "$answers_file")
-	file_name=$(basename "$answers_file")
+    dir=$(dirname "$answers_file")
+    file_name=$(basename "$answers_file")
 
     echo -e "\033[36m! Updating project in directory: \033[33m$dir\033[0m"
 
-	pushd "$dir" > /dev/null || return 1
-	copier update --trust --defaults --answers-file "$file_name"
-	popd > /dev/null || return 1
+    pushd "$dir" > /dev/null || return 1
+    copier update --trust --defaults --answers-file "$file_name"
+    popd > /dev/null || return 1
 }
 
 alias ctags='ctags --recurse=yes --tag-relative=yes --exclude=.git --extras=+q -f ./.tags'

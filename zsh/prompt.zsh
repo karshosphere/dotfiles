@@ -5,6 +5,7 @@
 source "$DOTFILES/zsh/icon.zsh" 2>/dev/null || source "${${(%):-%N}:A:h}/icon.zsh"
 
 precmd() {
+    local prompeter
     [[ "${EUID}" -eq 0 ]] && prompeter="#" || prompeter="\$"
 
     # Walks up to the nearest .git (a file in worktrees and submodules) instead of forking git rev-parse

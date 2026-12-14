@@ -69,7 +69,7 @@ fzf_cached() {
 
 # other modules to lazy load
 zsh-defer -dmp -t 0 -c '
-    # more advanced auto-complete behavirour
+    # more advanced auto-complete behaviour
     zstyle ":completion:*" matcher-list "m:{a-z}={A-Za-z}"
     zstyle ":completion:*" menu select
     zstyle ":completion:*" list-colors "${(s.:.)LS_COLORS}"

@@ -38,7 +38,7 @@ end
 --# Default Override #----------------------------------------------------------
 
 Map('n', 'ZZ', ':wq ++p<CR>')  -- save close buffers as well
-Map('n', 'Z!Q', ':qall!<CR>')  -- save close buffers as well
+Map('n', 'Z!Q', ':qall!<CR>')  -- close everything, discarding changes
 Map('n', 'S', '"_d$a')         -- delete without buffer line
 Map('n', 'X', '"_x')           -- delete without buffer char
 Map('nv', 's', '"_d')          -- delete without buffer

@@ -50,6 +50,6 @@ Map('n', '<space>c', function() telescope().find_files() end)
 Map('n', '<space>m', function() telescope().marks() end)
 
 Map('n', '<space>n', ':Telescope noice<CR>')
-Map('n', '<space>g', function() telescope().live_grep() end)
+Map('n', '<sapce>g', function() telescope().live_grep() end) -- misspelt on purpose, leaving it unbound
 Map('n', '<space>v', function() telescope().registers() end)
 Map('n', '<space>?', function() telescope().keymaps() end)

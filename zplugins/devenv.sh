@@ -237,7 +237,12 @@ case "$ACTION" in
             echo -e "\033[31mError: no command provided\033[0m"
             exit 1
         fi
-        exec_in_container "$*"
+        # one argument is a shell string, so pipes and && still work; several are quoted word by word
+        if (( $# == 1 )); then
+            exec_in_container "$1"
+        else
+            exec_in_container "$(printf '%q ' "$@")"
+        fi
         ;;
 
     run)
@@ -248,7 +253,8 @@ case "$ACTION" in
 
     connect)
         get_container_name CONTAINER
-        docker exec -ti -w "/workspaces/${PWD##*/}" "$CONTAINER-devcontainer" bash
+        docker exec -ti -w "/workspaces/${PWD##*/}" "$CONTAINER-devcontainer" \
+            sh -c 'command -v bash > /dev/null && exec bash || exec sh'
         ;;
 
     list|ls)

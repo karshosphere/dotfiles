@@ -1,4 +1,3 @@
-
 #Requires AutoHotkey v2.0
 
 #SingleInstance
@@ -108,4 +107,3 @@ CapsLock::Esc
 ; M
 !m::^m
 ^m::!m
-

@@ -18,12 +18,12 @@ alias cp='cp -r'
 alias htop=btop
 alias pse=powershell.exe
 alias usbipd='powershell.exe usbipd'
- 
+
 
 #- Local Development -------------------------------------------------------------------------------
 
 # NRF utils
-nrfconnect() { /opt/nrf-destop/nrfconnect --no-sandbox >/dev/null 2>&1 & disown %+; }
+nrfconnect() { /opt/nrf-desktop/nrfconnect --no-sandbox >/dev/null 2>&1 & disown %+; }
 alias killnrfconnect='pkill -9 -f "/opt/nrf-desktop/nrfconnect" >/dev/null 2>&1 || true'
 
 # a function rather than an alias, so cd and claude can move this shell
@@ -94,7 +94,7 @@ alias update='
     figlet "System Packages"
     sudo apt update -y
     sudo apt upgrade -y
-    sudo apt --fix-broken install -y > /dev/null 2>&1
+    sudo apt --fix-broken install -y > /dev/null
     echo
 
     figlet "Repos Pull"
@@ -106,11 +106,9 @@ alias update='
             echo -e "\nGeneric\n-------"
             local dirty=$(git status --porcelain --untracked-files=no)
             [[ -n $dirty ]] && git stash push -q -m "update: generic"
-            git switch main
-            git pull
-            git switch "chore/work-system"
-            if ! { git rebase main && { [[ -z $dirty ]] || git stash pop -q; }; }; then
-                update_stopped="generic stopped on a merge conflict, sort it out there${dirty:+; your changes are kept in the stash as \"update: generic\"}"
+            if ! { git switch main && git pull && git switch "chore/work-system" &&
+                    git rebase main && { [[ -z $dirty ]] || git stash pop -q; }; }; then
+                update_stopped="generic stopped before it was up to date, sort it out there${dirty:+; your changes are kept in the stash as \"update: generic\"}"
             fi
             popd > /dev/null
         }
@@ -139,7 +137,6 @@ alias update='
     figlet "System Cleanup"
     sudo apt autoremove --purge
     sudo apt clean
-    sudo rm -rf /var/cache/apt/archives/partial/*(N) 2 > /dev/null
 
     if [[ -n $update_stopped ]]; then
         echo -e "\n$update_stopped\nherdr and the shell are not reloaded until it is sorted"

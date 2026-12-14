@@ -8,7 +8,8 @@ cdir() {
 }
 
 count() {
-    ls -- "${1:-.}" | wc -l | tr -d ' '
+    local -a entries=( "${1:-.}"/*(N) )
+    echo $#entries
 }
 
 # fzf as both cd pickers lay it out, with the preview below on narrow terminals

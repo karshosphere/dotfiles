@@ -15,9 +15,6 @@ alias ntop='sudo bandwhich'
 alias systemctl="brew services"
 
 
-# mise actions (local development)
-eval "$(mise activate zsh)"
-
 # Open files with set default application; cancelling the picker opens the folder
 of() {
     local dir="${1:-.}"

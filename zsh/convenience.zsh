@@ -17,7 +17,7 @@ alias ntop='sudo bandwhich'
 #- System Packages ---------------------------------------------------------------------------------
 
 alias pkga='sudo apt install -y --no-install-recommends'
-alias pkgr='sudo apt purge -y --autoremove'
+alias pkgr='sudo apt purge --autoremove'
 alias pkgs='apt search'
 alias pkgl='apt list --installed'
 alias pkgi='apt show'

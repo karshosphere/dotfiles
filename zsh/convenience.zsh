@@ -20,14 +20,16 @@ eval "$(mise activate zsh)"
 
 # Open files with set default application
 of() {
-    dir="${1:-.}"
+    local dir="${1:-.}" file
 
-    open "$dir/$(
+    file=$(
         find "$dir/" -maxdepth 1 -type f | \
             grep -o -E "[^/]*$" | \
             sort | \
             fzf --height=40% --border=rounded
-    )"
+    ) || return
+
+    open "$dir/$file"
 }
 
 # Fixed Path

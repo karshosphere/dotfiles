@@ -63,11 +63,9 @@ alias update='
         pushd generic > /dev/null && () {
             local dirty=$(git status --porcelain --untracked-files=no);
             [[ -n $dirty ]] && git stash push -q -m "update: generic";
-            git switch main;
-            git pull;
-            git switch "chore/mac-updates";
-            if ! { git rebase main && { [[ -z $dirty ]] || git stash pop -q; }; }; then
-                update_stopped="generic stopped on a merge conflict, sort it out there${dirty:+; your changes are kept in the stash as \"update: generic\"}";
+            if ! { git switch main && git pull && git switch "chore/mac-updates" &&
+                    git rebase main && { [[ -z $dirty ]] || git stash pop -q; }; }; then
+                update_stopped="generic stopped before it was up to date, sort it out there${dirty:+; your changes are kept in the stash as \"update: generic\"}";
             fi;
             popd > /dev/null;
         };

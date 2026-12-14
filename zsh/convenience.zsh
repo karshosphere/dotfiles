@@ -47,7 +47,7 @@ alias update='
     echo -e "\nGists\n=====";
     pushd $GISTS > /dev/null && { git pull; popd > /dev/null; };
     echo -e "\nUplink\n======";
-    pushd ~/Services/uplink > /dev/null && { git pull; make restart; popd > /dev/null; };
+    pushd ~/Services/uplink > /dev/null && { git pull && make restart; popd > /dev/null; };
     echo -e "\nAgent-Base\n==========";
     pushd ~/Services/agent-base > /dev/null && { git pull; popd > /dev/null; };
     echo;

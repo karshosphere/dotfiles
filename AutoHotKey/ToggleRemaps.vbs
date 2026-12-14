@@ -1,11 +1,13 @@
 Option Explicit
 
 ' --- CONFIG ---
-Dim ahkExe, ahkScript
-ahkExe    = "C:\Users\karanjan\AppData\Local\Programs\AutoHotkey\UX\AutoHotkeyUX.exe"
-ahkScript = "\\wsl.localhost\Debian\home\karsh\.config\dotfiles\AutoHotKey\remaps.ahk"
-
 Dim shell: Set shell = CreateObject("WScript.Shell")
+Dim fso: Set fso = CreateObject("Scripting.FileSystemObject")
+
+' remaps.ahk sits beside this script, so run it from the dotfiles rather than a copy
+Dim ahkExe, ahkScript
+ahkExe    = shell.ExpandEnvironmentStrings("%LOCALAPPDATA%\Programs\AutoHotkey\UX\AutoHotkeyUX.exe")
+ahkScript = fso.BuildPath(fso.GetParentFolderName(WScript.ScriptFullName), "remaps.ahk")
 
 ' --- Detect if remaps.ahk is running ---
 Dim isRunning: isRunning = False

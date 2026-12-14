@@ -1,11 +1,6 @@
 --------------------------------------------------------------------------------
 --# LSP #----------------------------------------------------------------------
 
-vim.pack.add({
-    'https://git.sr.ht/~whynothugo/lsp_lines.nvim',
-})
-
-
 --# Completion #---------------------------------------------------------------
 
 vim.opt.completeopt = { 'menuone', 'noselect', 'popup' }
@@ -76,8 +71,15 @@ vim.lsp.enable({ 'clangd', 'gopls', 'pylsp' })
 
 --# Multiline Errors #---------------------------------------------------------
 
-require("lsp_lines").setup()
-vim.diagnostic.config({ virtual_text = false, })  -- disable default lsp errors
+-- `virtual_lines` is built in as of 0.11 and replaces lsp_lines.nvim.
+vim.diagnostic.config({
+    virtual_lines = true,
+    virtual_text = false,
+})
 
 -- toggle errors
-Map('nvo', '<space><space>', require("lsp_lines").toggle)
+Map('nvo', '<space><space>', function()
+    vim.diagnostic.config({
+        virtual_lines = not vim.diagnostic.config().virtual_lines,
+    })
+end)

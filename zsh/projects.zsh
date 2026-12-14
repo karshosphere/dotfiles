@@ -5,6 +5,11 @@
 
 # Create new project
 pinit() {
+    if (( $# < 2 )); then
+        echo "usage: pinit <language> <project name>" >&2
+        return 1
+    fi
+
     local language="$1"
     shift
 
@@ -20,7 +25,7 @@ pinit() {
             ;;
     esac
 
-    copier copy "$template_link" "./$project_name" --trust
+    copier copy "$template_link" "./$project_name" --trust || return
 
     local camel="${${(C)project_name}// /}"
     mv "./$project_name" "./$camel"

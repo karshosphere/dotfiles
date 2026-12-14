@@ -31,7 +31,7 @@ alias update='
 
     figlet "Karnull Approved";
     echo -e "\nDotfiles\n========";
-    pushd ~/.config/dotfiles > /dev/null && {
+    pushd $DOTFILES > /dev/null && {
         git pull --autostash;
         pushd generic > /dev/null && () {
             local dirty=$(git status --porcelain --untracked-files=no);

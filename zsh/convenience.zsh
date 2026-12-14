@@ -1,5 +1,5 @@
 #- CONVENIENCE -------------------------------------------------------------------------------------
-#- configs specific to macos -----------------------------------------------------------------------
+#- configs specific to the cloud -------------------------------------------------------------------
 
 # List Files
 alias l='eza -lag --color=always --group-directories-first --icons=always'

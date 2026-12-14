@@ -8,10 +8,17 @@ MEMORY=$(free -m | awk '/^Mem:/ { printf "%sM/%sM (%d%%)\n", $3, $2, int(($3/$2)
 PACKAGES=$(dpkg -l | wc -l)
 
 # Uptime
-if [ $(uptime -p | wc -w) == '3' ]; then
-    UPTIME=$(uptime -p | awk '{print $2,"mins"}')
+read -r SECONDS_UP _ < /proc/uptime
+SECONDS_UP=${SECONDS_UP%.*}
+DAYS=$(( SECONDS_UP / 86400 ))
+HOURS=$(( SECONDS_UP % 86400 / 3600 ))
+MINS=$(( SECONDS_UP % 3600 / 60 ))
+if (( DAYS > 0 )); then
+    UPTIME=$(printf '%dd %d:%02d' "$DAYS" "$HOURS" "$MINS")
+elif (( HOURS > 0 )); then
+    UPTIME=$(printf '%d:%02d' "$HOURS" "$MINS")
 else
-    UPTIME=$(uptime -p | awk '{printf "%d:%02d\n", $2, $4}')
+    UPTIME="$MINS mins"
 fi
 
 echo ""

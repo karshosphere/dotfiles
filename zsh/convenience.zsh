@@ -54,8 +54,8 @@ alias pkgx='brew cleanup --prune=all; mo clean; mo installer'
 alias update='
     unset update_stopped;
     figlet "System Packages";
-    brew upgrade;
     brew update;
+    brew upgrade;
 
     echo;
     figlet "Repos Pull";

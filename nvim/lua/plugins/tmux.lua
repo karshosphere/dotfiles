@@ -82,4 +82,3 @@ Map('n', '<leader>a', ':Switchboard overlay claude<CR>')
 Map('ni', '<leader>il', ':Switchboard bind label<CR>')
 Map('ni', '<leader>ii', ':Switchboard bind import<CR>')
 Map('ni', '<leader>{' , ':Switchboard bind openbr<CR>')
-

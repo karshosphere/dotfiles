@@ -20,4 +20,3 @@ path=("$HOME/.local/bin" $path)
 
 # Initialise the system
 source "$DOTFILES/zsh/init.zsh"
-

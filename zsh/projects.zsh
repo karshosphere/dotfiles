@@ -100,20 +100,22 @@ bench() {
 
 # Clear all bench directories
 benchcl() {
-    setopt localoptions rm_star_silent   # localoptions: do not leak to the shell
-
-    local cwd
-    cwd="$(pwd)"
-
     local BENCHES
     if [[ "$1" == "." ]]; then
-        BENCHES="."
+        BENCHES="$PWD"
     else
         BENCHES="$PLAYGROUND"
     fi
 
-    [[ "$cwd" == "$BENCHES"* ]] && cd ~
+    local -a benches=( "$BENCHES"/bench<->(N/) )
+    if (( ! $#benches )); then
+        echo "No benches to clear"
+        return
+    fi
 
-    echo "Clearing benches"
-    rm -rf "$BENCHES"/bench* >/dev/null 2>&1
+    [[ "$PWD/" == "$BENCHES"/bench<->/* ]] && cd ~
+
+    echo "Clearing benches:"
+    printf '  %s\n' "${benches[@]}"
+    rm -rf -- "${benches[@]}"
 }

@@ -51,7 +51,7 @@
     ls = log --name-status
     ln = log --numstat
     lc = rev-list --count HEAD
-    lcurrent = log --pretty=format:'%C(yellow)%h %C(brightred)%an <%ae> C(brightgreen)%ad%C(reset)%n%n%s%n%n%b%n' --date=short --graph main..HEAD
+    lcurrent = log --pretty=format:'%C(yellow)%h %C(brightred)%an <%ae> %C(brightgreen)%ad%C(reset)%n%n%s%n%n%b%n' --date=short --graph main..HEAD
 
     m = blame -C -w -M
 

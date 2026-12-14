@@ -95,4 +95,3 @@ vim.diagnostic.config({ virtual_text = false, })  -- disable default lsp errors
 
 -- toggle errors
 Map('nvo', '<space><space>', require("lsp_lines").toggle)
-

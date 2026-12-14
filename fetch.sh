@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-clear
-
 # information to display
 STORAGE=$(df -h 2>/dev/null | grep "C:" | head -n 1 | awk '{print $3"/"$2" ("$5")"}')
 MEMORY=$(free -m | awk '/^Mem:/ { printf "%sM/%sM (%d%%)\n", $3, $2, int(($3/$2)*100 + 0.5) }')

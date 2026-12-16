@@ -12,17 +12,11 @@ count() {
     echo $#entries
 }
 
-# fzf as both cd pickers lay it out, with the preview below on narrow terminals
+# fzf as the cd walk lays it out, with the preview below on narrow terminals
 _cd_fzf() {
     local layout=(--height=40% --preview-window=right:50%:wrap)
     (( COLUMNS < 150 )) && layout=(--height=85% --preview-window=down:70%:wrap)
     fzf --border=rounded $layout "$@"
-}
-
-# Picks a subdirectory of the current one with fzf
-_cd_pick() {
-    print -rl -- *(-/N) |
-        _cd_fzf --preview="eza -T --color=always --icons=always -L 1 {}"
 }
 
 # The stack keeps its order while cd -N and cd +N move along it; a plain cd puts its directory on top
@@ -112,18 +106,17 @@ _cd_walk() {
     fi
 }
 
-# Bare cd opens the picker, cd -N and cd +N move down and up the stack (N defaults to 1)
-# cd * and cd dir/* walk directories, cd ** and cd dir/** walk files too; the rest is builtin cd
+# Bare cd walks directories, cd -N and cd +N move down and up the stack (N defaults to 1)
+# cd * and cd dir/* walk files too; the rest is builtin cd
 cd() {
     if (( $# == 0 )); then
-        local pick
-        pick=$(_cd_pick) && [[ -n $pick ]] && builtin cd -- "$pick"
+        _cd_walk 0
     elif [[ $# == 1 && $1 == -(<->|) ]]; then
         _cd_jump ${${1#-}:-1}
     elif [[ $# == 1 && $1 == +(<->|) ]]; then
         _cd_jump -${${1#+}:-1}
-    elif [[ $# == 1 && $1 == (|*/)\*(|\*) ]]; then
-        _cd_walk "${${(M)1%\*\*}:+1}" "${${1%\*}%\*}"
+    elif [[ $# == 1 && $1 == (|*/)\* ]]; then
+        _cd_walk 1 "${1%\*}"
     else
         # noglob leaves patterns to this point, so a path that exists as typed is never globbed
         builtin cd "$@" 2> /dev/null || builtin cd ${~@}

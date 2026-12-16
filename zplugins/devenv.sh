@@ -37,7 +37,10 @@ Actions:
   clean           remove devcontainers whose project folder is gone
   prune           remove unused networks, volumes, build cache and images
   cd              pick a folder in ~/Projects and cd into it
-  claude|cl       pick a folder in ~/Projects and run claude there
+  claude|cl [NAME] [ARGS]
+                  pick a folder in ~/Projects and run claude there, NAME
+                  labelling the herdr pane (default: the repository name);
+                  a prompt or subcommand needs NAME or -- before it
 
 Default:
   <no action>     open lazydocker

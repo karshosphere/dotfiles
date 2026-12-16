@@ -19,16 +19,15 @@ _cd_fzf() {
     fzf --border=rounded $layout "$@"
 }
 
-# The stack keeps its order while cd -N and cd +N move along it; a plain cd puts its directory on top
+# The current directory is always on top, and cd -N brings entry N up there just as a plain cd would
 # -U drops the older copy of a directory, and re-sourcing keeps the current stack
 typeset -gaU _cd_dirs=(${_cd_dirs:-$PWD})
-typeset -gi _cd_pos=${_cd_pos:-1} _cd_max=10
+typeset -gi _cd_max=10
 
 _cd_record() {
     [[ -n $_cd_skip ]] && return
     _cd_dirs=($PWD $_cd_dirs)
     _cd_dirs=($_cd_dirs[1,_cd_max])
-    _cd_pos=1
 }
 chpwd_functions=(${chpwd_functions:#_cd_record} _cd_record)
 
@@ -36,17 +35,15 @@ chpwd_functions=(${chpwd_functions:#_cd_record} _cd_record)
 pushd() { local _cd_skip=1; builtin pushd "$@" }
 popd() { local _cd_skip=1; builtin popd "$@" }
 
-# Moves by an offset, stopping at either end; unreachable entries on the way are dropped and the next one tried
+# Goes to entry N, the last one if N is past the end; an unreachable entry is dropped and the next one tried
 _cd_jump() {
-    local target=$(( _cd_pos + $1 )) _cd_skip=1
-    while true; do
-        (( target = target < 1 ? 1 : target > ${#_cd_dirs} ? ${#_cd_dirs} : target ))
-        builtin cd -- "$_cd_dirs[target]" 2>/dev/null && { _cd_pos=$target; return }
-        (( target == _cd_pos )) && return 1
-
+    local target=$(( $1 + 1 ))
+    while (( $#_cd_dirs > 1 )); do
+        (( target > $#_cd_dirs )) && target=$#_cd_dirs
+        builtin cd -- "$_cd_dirs[target]" 2>/dev/null && return
         _cd_dirs[target]=()
-        (( target < _cd_pos )) && (( _cd_pos--, target-- ))
     done
+    return 1
 }
 
 _cd_open() {
@@ -106,15 +103,13 @@ _cd_walk() {
     fi
 }
 
-# Bare cd walks directories, cd -N and cd +N move down and up the stack (N defaults to 1)
+# Bare cd walks directories, cd -N brings the Nth directory back to the top (N defaults to 1)
 # cd * and cd dir/* walk files too; the rest is builtin cd
 cd() {
     if (( $# == 0 )); then
         _cd_walk 0
     elif [[ $# == 1 && $1 == -(<->|) ]]; then
         _cd_jump ${${1#-}:-1}
-    elif [[ $# == 1 && $1 == +(<->|) ]]; then
-        _cd_jump -${${1#+}:-1}
     elif [[ $# == 1 && $1 == (|*/)\* ]]; then
         _cd_walk 1 "${1%\*}"
     else
@@ -126,51 +121,34 @@ alias cd='noglob cd'
 
 # Every form of dirs shows this stack, since its numbers are the ones cd takes
 dirs() {
-    local i dist blue= reset=
+    local i blue= reset=
     [[ -t 1 ]] && blue=$'\e[34m' reset=$'\e[0m'
 
-    for i in {1..$#_cd_dirs}; do
-        dist=$(( i - _cd_pos ))
-        if (( i == _cd_pos )); then
-            print -r -- "${blue}0  ${(Q)${(D)_cd_dirs[i]}}${reset}"
-        else
-            print -r -- "${dist#-}  ${(Q)${(D)_cd_dirs[i]}}"
-        fi
+    print -r -- "${blue}0  ${(Q)${(D)_cd_dirs[1]}}${reset}"
+    for (( i = 2; i <= $#_cd_dirs; i++ )); do
+        print -r -- "$(( i - 1 ))  ${(Q)${(D)_cd_dirs[i]}}"
     done
 }
 
-# cd -<tab> and cd +<tab> offer the entries in that direction in yellow, with the rest of the stack shown around them
+# cd -<tab> offers the stack in yellow, below the current directory
 _cd_complete() {
-    if (( CURRENT != 2 )) || [[ $PREFIX != [-+](<->|) ]]; then
+    if (( CURRENT != 2 )) || [[ $PREFIX != -(<->|) ]]; then
         _cd
         return
     fi
 
-    local sign=$PREFIX[1] i dist line
-    local -a before after words shown
-    for i in {1..$#_cd_dirs}; do
-        dist=$(( i - _cd_pos ))
-        dist=${dist#-}
-        line="$dist  ${(Q)${(D)_cd_dirs[i]}}"
-        if (( i == _cd_pos )); then
-            line="%F{blue}${line//\%/%%}%f"
-        elif [[ $sign == - && i -gt _cd_pos || $sign == + && i -lt _cd_pos ]]; then
-            words+=($sign$dist) shown+=($line)
-            continue
-        else
-            line=${line//\%/%%}
-        fi
-        (( $#words )) && after+=($line) || before+=($line)
+    local i line
+    local -a words shown
+    for (( i = 2; i <= $#_cd_dirs; i++ )); do
+        words+=(-$(( i - 1 ))) shown+=("$(( i - 1 ))  ${(Q)${(D)_cd_dirs[i]}}")
     done
+    line="0  ${(Q)${(D)_cd_dirs[1]}}"
 
     zmodload -i zsh/complist
     _comp_colors=("(cd-stack)=*=33" $_comp_colors)
 
-    # One group per plain line, as a multi-line message indents every line after the first
-    i=0
-    for line in $before; do compadd -V cd-before-$((++i)) -x "$line"; done
+    compadd -V cd-top -x "%F{blue}${line//\%/%%}%f"
     compadd -V cd-stack -l -d shown -a words
-    for line in $after; do compadd -V cd-after-$((++i)) -x "$line"; done
 }
 
 # A git alias runs in a child process and cannot cd, so the script prints the path instead

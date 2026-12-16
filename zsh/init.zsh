@@ -37,7 +37,7 @@ zsh-defer -dmp source "$DOTFILES/zsh/defines.zsh"      # common basic defines
 zsh-defer -dmp source "$DOTFILES/zsh/management.zsh"   # manage config files
 zsh-defer -dmp source "$DOTFILES/zsh/convenience.zsh"  # aliases & keybinds
 zsh-defer -dmp source "$DOTFILES/zsh/devenv.zsh"       # development shortcuts
-zsh-defer -dmp source "$DOTFILES/zsh/projects.zsh"     # pinit, pupdate, bench
+zsh-defer -dmp source "$DOTFILES/zsh/projects.zsh"     # bench, benchcl
 [[ -r "$DOTFILES/zsh/hacks.zsh" ]] &&
     zsh-defer -dmp source "$DOTFILES/zsh/hacks.zsh"    # machine-local, may be absent
 

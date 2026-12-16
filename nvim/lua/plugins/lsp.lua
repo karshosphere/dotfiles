@@ -40,51 +40,10 @@ end)
 
 --# Servers #--
 
-vim.lsp.config('clangd', {
-    root_markers = {
-        { 'compile_commands.json', '.clangd' },
-        'Makefile',
-        '.git',
-    },
-})
-
-local servers = { 'clangd', 'gopls', 'pylsp' }
-
--- Run the server inside the project's devcontainer when one is up, else fall
--- back to the host binary. Relies on the container mounting the project at
--- its *host* path, so the file:// URIs on the wire need no translation.
-local function docker_cmd(server)
-    return function(dispatchers, config)
-        local root = config.root_dir or vim.fn.getcwd()
-        local name = vim.fs.basename(vim.fn.getcwd()) .. '-devcontainer'
-
-        local running = false
-        if vim.fn.executable('docker') == 1 then
-            local probe = vim.system({
-                'docker', 'container', 'inspect', '-f', '{{.State.Running}}', name,
-            }, { text = true }):wait()
-            running = vim.trim(probe.stdout or '') == 'true'
-        end
-
-        local cmd = running
-            and { 'docker', 'exec', '-i', '-w', root, name, server }
-            or { server }
-
-        return vim.lsp.rpc.start(cmd, dispatchers, { cwd = root })
-    end
+-- Each system names its own servers in its branch's own nvim/lua/plugins/lsp_local.lua; main has none
+if vim.api.nvim_get_runtime_file('lua/plugins/lsp_local.lua', false)[1] then
+    require('plugins.lsp_local')
 end
-
-for _, server in ipairs(servers) do
-    vim.lsp.config(server, { cmd = docker_cmd(server) })
-end
-
--- servers stay off until asked for, mirroring <leader><space> for completion
-Map('n', '<leader><leader><space>', function()
-    local on = not vim.iter(servers):any(vim.lsp.is_enabled)
-
-    vim.lsp.enable(servers, on)
-    vim.notify('LSP ' .. (on and 'enabled' or 'disabled'))
-end)
 
 
 --# Diagnostics #--

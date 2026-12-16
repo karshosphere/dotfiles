@@ -1,38 +1,6 @@
 #- DEVELOPMENT -----------------------------------------------------------------
 #- shortcuts for common dev actions --------------------------------------------
 
-#- Project Management ----------------------------------------------------------
-
-# Create new project
-pinit() {
-    if (( $# < 2 )); then
-        echo "usage: pinit <language> <project name>" >&2
-        return 1
-    fi
-
-    local language="$1"
-    shift
-
-    local project_name="$*"
-
-    case "$language" in
-        py | python)
-            template_link="git@github.com:karnull/template-python.git"
-            ;;
-
-        *)
-            template_link="git@github.com:karnull/template-generic.git"
-            ;;
-    esac
-
-    copier copy "$template_link" "./$project_name" --trust || return
-
-    local camel="${${(C)project_name}// /}"
-    mv "./$project_name" "./$camel"
-    cd "./$camel"
-}
-
-
 #- Benches ---------------------------------------------------------------------
 
 # Path for project_initialise script

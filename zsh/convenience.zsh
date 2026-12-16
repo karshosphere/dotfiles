@@ -26,7 +26,7 @@ alias usbipd='powershell.exe usbipd'
 nrfconnect() { /opt/nrf-desktop/nrfconnect --no-sandbox >/dev/null 2>&1 & disown %+; }
 alias killnrfconnect='pkill -9 -f "/opt/nrf-desktop/nrfconnect" >/dev/null 2>&1 || true'
 
-# a function rather than an alias, so cd and claude can move this shell
+# a function rather than an alias, so cd and cl can move this shell
 d() {
     local dir
     case $1 in
@@ -39,7 +39,7 @@ d() {
             [[ -n $dir ]] || return 0
             shift
             # popd whatever claude exits with, so a crash still lands back here
-            pushd "$dir" > /dev/null && { claude "$@"; popd > /dev/null }
+            pushd "$dir" > /dev/null && { cl "$@"; popd > /dev/null }
             ;;
         *)
             "$DOTFILES/zplugins/devenv.sh" "$@"
@@ -59,12 +59,16 @@ _claude_name_agent() {
     done
 }
 
-# Names the herdr pane and agent after the repository while claude runs
-claude() {
+# cl [name] [args] runs claude with the herdr pane and agent named after name, or the repository without one
+# a bare first word is always the name, so a prompt or subcommand needs a name or -- before it
+cl() {
+    local name
+    [[ $1 == -* ]] || { name=$1; (( $# )) && shift }
     [[ -n $HERDR_PANE_ID ]] || { command claude "$@"; return; }
-    local project=${$(git rev-parse --show-toplevel 2>/dev/null):-$PWD} namer ret
-    "${HERDR_BIN_PATH:-herdr}" pane rename "$HERDR_PANE_ID" "${project:t}" > /dev/null 2>&1
-    _claude_name_agent "${project:t}" > /dev/null 2>&1 < /dev/null &!
+    [[ -n $name ]] || name=${${$(git rev-parse --show-toplevel 2>/dev/null):-$PWD}:t}
+    local namer ret
+    "${HERDR_BIN_PATH:-herdr}" pane rename "$HERDR_PANE_ID" "$name" > /dev/null 2>&1
+    _claude_name_agent "$name" > /dev/null 2>&1 < /dev/null &!
     namer=$!
     command claude "$@"
     ret=$?

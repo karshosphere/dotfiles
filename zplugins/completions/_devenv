@@ -12,8 +12,8 @@ local -a actions=(
     'clean:remove devcontainers whose project folder is gone'
     'prune:remove unused networks, volumes, build cache and images'
     'cd:pick a folder in ~/Projects and cd into it'
-    'claude:pick a folder in ~/Projects and run claude there'
-    'cl:pick a folder in ~/Projects and run claude there'
+    'claude:pick a folder in ~/Projects and run claude there, optionally naming the herdr pane'
+    'cl:pick a folder in ~/Projects and run claude there, optionally naming the herdr pane'
     'help:show the help'
 )
 
